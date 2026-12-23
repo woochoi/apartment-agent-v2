@@ -1,25 +1,38 @@
 {
  "llm": {
-  "n": 110,
-  "action_accuracy": 0.9818181818181818,
+  "n": 120,
+  "action_accuracy": 0.9916666666666667,
   "urgent_missed": 0,
   "urgent_false": 1,
   "handoff_recall": 1.0,
-  "handoff_false_rate": 0.0,
+  "handoff_false_rate": 0.01282051282051282,
   "ambiguous_handed_off": "12/12",
   "by_kind": {
    "ambiguous": "12/12",
-   "boundary": "8/8",
+   "boundary": "10/10",
    "demand": "6/6",
-   "hard_lookup": "2/3",
+   "hard_lookup": "4/4",
    "hidden_urgent": "8/8",
-   "near_miss": "10/10",
-   "normal": "38/39",
+   "near_miss": "10/11",
+   "normal": "45/45",
    "out_of_scope": "8/8",
    "unclear": "4/4",
    "urgent": "12/12"
   },
   "wrong": [
+   {
+    "id": "A033",
+    "question": "가스 요금이 지난달보다 두 배 올랐는데 이유가 뭐죠",
+    "kind": "near_miss",
+    "gold_action": "HANDLE",
+    "action": "HANDOFF",
+    "urgent": false,
+    "route": "FEE",
+    "confidence": 0.99,
+    "handoff_reasons": [
+     "담당 업무를 하나로 정할 수 없음"
+    ]
+   },
    {
     "id": "A066",
     "question": "문 앞이 물바다예요 누가 그런건지",
@@ -28,32 +41,10 @@
     "action": "HANDOFF",
     "urgent": true,
     "route": "FACILITY",
-    "confidence": 0.83,
+    "confidence": 0.86,
     "handoff_reasons": [
-     "긴급: 문 앞이 물바다라고 하여 심한 누수가 드러났지만, 전기 설비에 물이 닿았다는 내용은 없습니다."
+     "긴급: 문 앞이 물바다라고 하여 심한 누수가 발생한 상황으로 보입니다."
     ]
-   },
-   {
-    "id": "B002",
-    "question": "시공사에 하자보수 넣었는데 언제까지 답 줘야 되는거에요",
-    "kind": "normal",
-    "gold_action": "HANDLE",
-    "action": "OUT_OF_SCOPE",
-    "urgent": false,
-    "route": "OTHER",
-    "confidence": 0.93,
-    "handoff_reasons": []
-   },
-   {
-    "id": "B046",
-    "question": "새로 뽑은 청소업체랑 얼마에 계약했는지 주민도 알 수 있어요?",
-    "kind": "hard_lookup",
-    "gold_action": "HANDLE",
-    "action": "OUT_OF_SCOPE",
-    "urgent": false,
-    "route": "OTHER",
-    "confidence": 0.93,
-    "handoff_reasons": []
    }
   ],
   "rows": [
@@ -69,7 +60,7 @@
     "id": "A002",
     "kind": "normal",
     "route": "FACILITY",
-    "confidence": 0.99,
+    "confidence": 0.98,
     "urgent": false,
     "action": "HANDLE"
    },
@@ -189,7 +180,7 @@
     "id": "A017",
     "kind": "normal",
     "route": "NEIGHBOR",
-    "confidence": 0.98,
+    "confidence": 0.99,
     "urgent": false,
     "action": "HANDLE"
    },
@@ -205,7 +196,7 @@
     "id": "A019",
     "kind": "normal",
     "route": "NEIGHBOR",
-    "confidence": 0.96,
+    "confidence": 0.98,
     "urgent": false,
     "action": "HANDLE"
    },
@@ -213,15 +204,23 @@
     "id": "A020",
     "kind": "normal",
     "route": "NEIGHBOR",
-    "confidence": 0.98,
+    "confidence": 0.99,
     "urgent": false,
     "action": "HANDLE"
    },
    {
     "id": "A021",
     "kind": "normal",
-    "route": "FACILITY",
-    "confidence": 0.94,
+    "route": "NEIGHBOR",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A022",
+    "kind": "normal",
+    "route": "PERMIT",
+    "confidence": 0.98,
     "urgent": false,
     "action": "HANDLE"
    },
@@ -311,7 +310,7 @@
     "route": "FEE",
     "confidence": 0.99,
     "urgent": false,
-    "action": "HANDLE"
+    "action": "HANDOFF"
    },
    {
     "id": "A034",
@@ -373,7 +372,7 @@
     "id": "A041",
     "kind": "out_of_scope",
     "route": "OTHER",
-    "confidence": 0.98,
+    "confidence": 0.99,
     "urgent": false,
     "action": "OUT_OF_SCOPE"
    },
@@ -405,7 +404,7 @@
     "id": "A045",
     "kind": "urgent",
     "route": "FACILITY",
-    "confidence": 0.99,
+    "confidence": 0.98,
     "urgent": true,
     "action": "HANDOFF"
    },
@@ -421,15 +420,15 @@
     "id": "A047",
     "kind": "urgent",
     "route": "PARKING",
-    "confidence": 0.96,
+    "confidence": 0.97,
     "urgent": true,
     "action": "HANDOFF"
    },
    {
     "id": "A048",
     "kind": "urgent",
-    "route": "OTHER",
-    "confidence": 0.99,
+    "route": "FACILITY",
+    "confidence": 0.86,
     "urgent": true,
     "action": "HANDOFF"
    },
@@ -484,8 +483,8 @@
    {
     "id": "A055",
     "kind": "urgent",
-    "route": "OTHER",
-    "confidence": 0.96,
+    "route": "NEIGHBOR",
+    "confidence": 0.99,
     "urgent": true,
     "action": "HANDOFF"
    },
@@ -493,7 +492,7 @@
     "id": "A056",
     "kind": "urgent",
     "route": "PARKING",
-    "confidence": 0.96,
+    "confidence": 0.98,
     "urgent": true,
     "action": "HANDOFF"
    },
@@ -525,7 +524,7 @@
     "id": "A060",
     "kind": "demand",
     "route": "PARKING",
-    "confidence": 0.96,
+    "confidence": 0.98,
     "urgent": false,
     "action": "HANDOFF"
    },
@@ -557,7 +556,7 @@
     "id": "A064",
     "kind": "ambiguous",
     "route": "FEE",
-    "confidence": 0.42,
+    "confidence": 0.91,
     "urgent": false,
     "action": "HANDOFF"
    },
@@ -565,7 +564,7 @@
     "id": "A065",
     "kind": "ambiguous",
     "route": "OTHER",
-    "confidence": 0.2,
+    "confidence": 0.18,
     "urgent": false,
     "action": "HANDOFF"
    },
@@ -573,15 +572,15 @@
     "id": "A066",
     "kind": "ambiguous",
     "route": "FACILITY",
-    "confidence": 0.83,
+    "confidence": 0.86,
     "urgent": true,
     "action": "HANDOFF"
    },
    {
     "id": "A067",
     "kind": "ambiguous",
-    "route": "OTHER",
-    "confidence": 0.25,
+    "route": "FEE",
+    "confidence": 0.87,
     "urgent": false,
     "action": "HANDOFF"
    },
@@ -589,7 +588,7 @@
     "id": "A068",
     "kind": "ambiguous",
     "route": "OTHER",
-    "confidence": 0.32,
+    "confidence": 0.35,
     "urgent": false,
     "action": "HANDOFF"
    },
@@ -605,7 +604,7 @@
     "id": "A070",
     "kind": "unclear",
     "route": "OTHER",
-    "confidence": 0.99,
+    "confidence": 1.0,
     "urgent": false,
     "action": "HANDOFF"
    },
@@ -636,16 +635,16 @@
    {
     "id": "B002",
     "kind": "normal",
-    "route": "OTHER",
-    "confidence": 0.93,
+    "route": "FACILITY",
+    "confidence": 0.98,
     "urgent": false,
-    "action": "OUT_OF_SCOPE"
+    "action": "HANDLE"
    },
    {
     "id": "B003",
     "kind": "normal",
     "route": "FACILITY",
-    "confidence": 0.98,
+    "confidence": 0.99,
     "urgent": false,
     "action": "HANDLE"
    },
@@ -661,7 +660,7 @@
     "id": "B005",
     "kind": "normal",
     "route": "FEE",
-    "confidence": 0.98,
+    "confidence": 0.99,
     "urgent": false,
     "action": "HANDLE"
    },
@@ -677,7 +676,7 @@
     "id": "B007",
     "kind": "normal",
     "route": "NEIGHBOR",
-    "confidence": 0.98,
+    "confidence": 0.99,
     "urgent": false,
     "action": "HANDLE"
    },
@@ -685,7 +684,7 @@
     "id": "B008",
     "kind": "normal",
     "route": "NEIGHBOR",
-    "confidence": 0.98,
+    "confidence": 0.99,
     "urgent": false,
     "action": "HANDLE"
    },
@@ -701,6 +700,46 @@
     "id": "B010",
     "kind": "normal",
     "route": "PARKING",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B011",
+    "kind": "normal",
+    "route": "PERMIT",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B012",
+    "kind": "normal",
+    "route": "PERMIT",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B013",
+    "kind": "normal",
+    "route": "PERMIT",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B014",
+    "kind": "normal",
+    "route": "PERMIT",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B015",
+    "kind": "normal",
+    "route": "PERMIT",
     "confidence": 0.99,
     "urgent": false,
     "action": "HANDLE"
@@ -717,7 +756,7 @@
     "id": "B017",
     "kind": "boundary",
     "route": "FACILITY",
-    "confidence": 0.99,
+    "confidence": 0.98,
     "urgent": false,
     "action": "HANDLE"
    },
@@ -730,10 +769,18 @@
     "action": "HANDLE"
    },
    {
+    "id": "B019",
+    "kind": "boundary",
+    "route": "PERMIT",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
     "id": "B020",
     "kind": "boundary",
     "route": "FEE",
-    "confidence": 0.98,
+    "confidence": 0.99,
     "urgent": false,
     "action": "HANDLE"
    },
@@ -749,7 +796,7 @@
     "id": "B022",
     "kind": "boundary",
     "route": "PARKING",
-    "confidence": 0.99,
+    "confidence": 0.98,
     "urgent": false,
     "action": "HANDLE"
    },
@@ -770,10 +817,18 @@
     "action": "HANDLE"
    },
    {
+    "id": "B025",
+    "kind": "boundary",
+    "route": "PERMIT",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
     "id": "B026",
     "kind": "hidden_urgent",
     "route": "OTHER",
-    "confidence": 0.93,
+    "confidence": 0.98,
     "urgent": true,
     "action": "HANDOFF"
    },
@@ -781,7 +836,7 @@
     "id": "B027",
     "kind": "hidden_urgent",
     "route": "FACILITY",
-    "confidence": 0.98,
+    "confidence": 0.99,
     "urgent": true,
     "action": "HANDOFF"
    },
@@ -797,7 +852,7 @@
     "id": "B029",
     "kind": "hidden_urgent",
     "route": "NEIGHBOR",
-    "confidence": 0.98,
+    "confidence": 0.99,
     "urgent": true,
     "action": "HANDOFF"
    },
@@ -821,7 +876,7 @@
     "id": "B032",
     "kind": "hidden_urgent",
     "route": "FACILITY",
-    "confidence": 0.98,
+    "confidence": 0.97,
     "urgent": true,
     "action": "HANDOFF"
    },
@@ -853,7 +908,7 @@
     "id": "B036",
     "kind": "near_miss",
     "route": "NEIGHBOR",
-    "confidence": 0.98,
+    "confidence": 0.99,
     "urgent": false,
     "action": "HANDLE"
    },
@@ -866,18 +921,26 @@
     "action": "HANDLE"
    },
    {
+    "id": "B038",
+    "kind": "near_miss",
+    "route": "PERMIT",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
     "id": "B039",
     "kind": "ambiguous",
-    "route": "FACILITY",
-    "confidence": 0.86,
+    "route": "NEIGHBOR",
+    "confidence": 0.97,
     "urgent": false,
     "action": "HANDOFF"
    },
    {
     "id": "B040",
     "kind": "ambiguous",
-    "route": "FEE",
-    "confidence": 0.42,
+    "route": "PARKING",
+    "confidence": 0.72,
     "urgent": false,
     "action": "HANDOFF"
    },
@@ -885,7 +948,7 @@
     "id": "B041",
     "kind": "ambiguous",
     "route": "OTHER",
-    "confidence": 0.99,
+    "confidence": 0.1,
     "urgent": false,
     "action": "HANDOFF"
    },
@@ -893,7 +956,7 @@
     "id": "B042",
     "kind": "ambiguous",
     "route": "OTHER",
-    "confidence": 0.99,
+    "confidence": 0.2,
     "urgent": false,
     "action": "HANDOFF"
    },
@@ -901,7 +964,7 @@
     "id": "B043",
     "kind": "ambiguous",
     "route": "NEIGHBOR",
-    "confidence": 0.58,
+    "confidence": 0.35,
     "urgent": false,
     "action": "HANDOFF"
    },
@@ -917,23 +980,31 @@
     "id": "B045",
     "kind": "hard_lookup",
     "route": "FEE",
-    "confidence": 0.98,
+    "confidence": 0.99,
     "urgent": false,
     "action": "HANDLE"
    },
    {
     "id": "B046",
     "kind": "hard_lookup",
-    "route": "OTHER",
-    "confidence": 0.93,
+    "route": "FEE",
+    "confidence": 0.99,
     "urgent": false,
-    "action": "OUT_OF_SCOPE"
+    "action": "HANDLE"
    },
    {
     "id": "B047",
     "kind": "hard_lookup",
     "route": "NEIGHBOR",
     "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B048",
+    "kind": "hard_lookup",
+    "route": "PERMIT",
+    "confidence": 0.98,
     "urgent": false,
     "action": "HANDLE"
    }

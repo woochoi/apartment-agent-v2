@@ -1,0 +1,18 @@
+{
+ "times": 2,
+ "runs": 140,
+ "passed": 139,
+ "failed": [
+  {
+   "id": "A015",
+   "ok": false,
+   "why": [
+    "FEE",
+    "HANDOFF",
+    [
+     "담당 업무를 하나로 정할 수 없음"
+    ]
+   ]
+  }
+ ]
+}

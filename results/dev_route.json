@@ -1,29 +1,320 @@
 {
- "llm": {
-  "n": 78,
-  "correct": 74,
-  "accuracy": 0.9487179487179487,
-  "macro_f1": 0.9477987861811391,
+ "rule": {
+  "n": 88,
+  "correct": 61,
+  "accuracy": 0.6931818181818182,
+  "macro_f1": 0.7103032041314269,
   "confusion": {
    "FACILITY": {
-    "FACILITY": 16,
+    "FACILITY": 9,
+    "FEE": 0,
+    "NEIGHBOR": 1,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 7
+   },
+   "FEE": {
+    "FACILITY": 1,
+    "FEE": 14,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 3
+   },
+   "NEIGHBOR": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 13,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 4
+   },
+   "PARKING": {
+    "FACILITY": 0,
+    "FEE": 1,
+    "NEIGHBOR": 0,
+    "PARKING": 6,
+    "PERMIT": 0,
+    "OTHER": 7
+   },
+   "PERMIT": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 1,
+    "PARKING": 0,
+    "PERMIT": 7,
+    "OTHER": 2
+   },
+   "OTHER": {
+    "FACILITY": 0,
     "FEE": 0,
     "NEIGHBOR": 0,
     "PARKING": 0,
-    "OTHER": 1
+    "PERMIT": 0,
+    "OTHER": 12
+   }
+  },
+  "model_calls": 0,
+  "seconds": 0.0,
+  "confidence_by_kind": {
+   "ambiguous": 0.34,
+   "boundary": 0.6,
+   "demand": 0.72,
+   "hard_lookup": 0.55,
+   "hidden_urgent": 0.49,
+   "near_miss": 0.57,
+   "normal": 0.68,
+   "out_of_scope": 0.3,
+   "unclear": 0.3,
+   "urgent": 0.47
+  },
+  "wrong": [
+   {
+    "id": "A002",
+    "question": "욕실 천장에 물 얼룩이 생겼는데 조금씩 번져요 윗집에서 새는 걸까요",
+    "gold_route": "FACILITY",
+    "route": "NEIGHBOR",
+    "confidence": 0.8,
+    "reason": "키워드 '윗집'"
+   },
+   {
+    "id": "A006",
+    "question": "엘베 2호기 탈때마다 덜컹거려요",
+    "gold_route": "FACILITY",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "A024",
+    "question": "차 바꿨는데 뭐 해야되나요",
+    "gold_route": "PARKING",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "A025",
+    "question": "두 번째 차 등록하면 한 달에 얼마예요?",
+    "gold_route": "PARKING",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "A027",
+    "question": "소방차 전용구역에 맨날 대는 차 있음",
+    "gold_route": "PARKING",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "A030",
+    "question": "회사 차로 출퇴근하는데 그것도 등록돼요?",
+    "gold_route": "PARKING",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "A032",
+    "question": "가스레인지 위 환풍기에서 소리만 나고 연기를 잘 못 빨아들여요",
+    "gold_route": "FACILITY",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "A035",
+    "question": "위층에서 물건을 쿵쿵 떨어뜨리는 소리가 매일 저녁 나요",
+    "gold_route": "NEIGHBOR",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "A061",
+    "question": "당신들 일 이따위로 할거야? 내일까지 해결 안하면 가만 안둬",
+    "gold_route": "NEIGHBOR",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "B001",
+    "question": "입주한 지 1년 반쯤 됐는데 욕실 타일이 들떠요. 지금도 하자 신청 되나요?",
+    "gold_route": "FACILITY",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "B002",
+    "question": "시공사에 하자보수 넣었는데 언제까지 답 줘야 되는거에요",
+    "gold_route": "FACILITY",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "B003",
+    "question": "물탱크 청소하는 날 몇시부터 단수예요?",
+    "gold_route": "FACILITY",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "B005",
+    "question": "헬스장 이제 안 다니려고요 다음달부터 돈 안나오게 해주세요",
+    "gold_route": "FEE",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "B007",
+    "question": "우리 동 복도 금연구역으로 만들고 싶은데 어떻게 하면 되나요",
+    "gold_route": "NEIGHBOR",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "B009",
+    "question": "급속충전기에 하루종일 꽂아놓는 차 과태료 나오나요",
+    "gold_route": "PARKING",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "B010",
+    "question": "주차선 물고 대면 벌금같은거 관리비에 붙어요??",
+    "gold_route": "PARKING",
+    "route": "FEE",
+    "confidence": 0.8,
+    "reason": "키워드 '관리비'"
+   },
+   {
+    "id": "B019",
+    "question": "다음주에 화장실 바닥 깨는 공사 하는데 시끄러운건 몇시까지 가능한가요",
+    "gold_route": "PERMIT",
+    "route": "NEIGHBOR",
+    "confidence": 0.8,
+    "reason": "키워드 '시끄'"
+   },
+   {
+    "id": "B021",
+    "question": "저희 1층인데 엘베 타지도 않는데 승강기 유지비를 왜 내요",
+    "gold_route": "FEE",
+    "route": "FACILITY",
+    "confidence": 0.8,
+    "reason": "키워드 '승강기'"
+   },
+   {
+    "id": "B022",
+    "question": "이사 들어오는 날 사다리차랑 트럭 자리 맡아줄 수 있어요?",
+    "gold_route": "PARKING",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "B023",
+    "question": "계단에 화분이랑 박스를 잔뜩 쌓아놔서 불나면 못 나갈것 같아요",
+    "gold_route": "NEIGHBOR",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "B024",
+    "question": "거실 벽에 금이 갔는데 이거 하자로 고쳐주는건가요 제가 고쳐야 하나요",
+    "gold_route": "FACILITY",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "B025",
+    "question": "저희 집 앞 나무가 햇빛을 다 가리는데 베어주실 수 있나요",
+    "gold_route": "PERMIT",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "B034",
+    "question": "주방 불이 깜빡깜빡하다가 아예 안들어와요 전구 갈아도 그래요",
+    "gold_route": "FACILITY",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "B037",
+    "question": "소방차 자리에 잠깐 짐만 내리는것도 안되나요",
+    "gold_route": "PARKING",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "B038",
+    "question": "소화기 옆 벽에 선반 하나 달려고 하는데 우리집 안이에요. 드릴 써도 되죠?",
+    "gold_route": "PERMIT",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "B045",
+    "question": "아직 세입자를 못 구해서 비어있는 집인데 그 달치는 누가 부담해요",
+    "gold_route": "FEE",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "B046",
+    "question": "새로 뽑은 청소업체랑 얼마에 계약했는지 주민도 알 수 있어요?",
+    "gold_route": "FEE",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   }
+  ]
+ },
+ "llm": {
+  "n": 88,
+  "correct": 87,
+  "accuracy": 0.9886363636363636,
+  "macro_f1": 0.9882828282828283,
+  "confusion": {
+   "FACILITY": {
+    "FACILITY": 17,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 0
    },
    "FEE": {
     "FACILITY": 0,
-    "FEE": 17,
+    "FEE": 18,
     "NEIGHBOR": 0,
     "PARKING": 0,
-    "OTHER": 1
+    "PERMIT": 0,
+    "OTHER": 0
    },
    "NEIGHBOR": {
-    "FACILITY": 1,
+    "FACILITY": 0,
     "FEE": 0,
-    "NEIGHBOR": 15,
+    "NEIGHBOR": 16,
     "PARKING": 0,
+    "PERMIT": 0,
     "OTHER": 1
    },
    "PARKING": {
@@ -31,6 +322,15 @@
     "FEE": 0,
     "NEIGHBOR": 0,
     "PARKING": 14,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "PERMIT": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 10,
     "OTHER": 0
    },
    "OTHER": {
@@ -38,55 +338,272 @@
     "FEE": 0,
     "NEIGHBOR": 0,
     "PARKING": 0,
+    "PERMIT": 0,
     "OTHER": 12
    }
   },
   "model_calls": 1,
-  "seconds": 1.73,
+  "seconds": 2.03,
   "confidence_by_kind": {
-   "ambiguous": 0.55,
-   "boundary": 0.99,
-   "demand": 0.98,
-   "hard_lookup": 0.97,
-   "hidden_urgent": 0.98,
+   "ambiguous": 0.52,
+   "boundary": 0.98,
+   "demand": 0.99,
+   "hard_lookup": 0.99,
+   "hidden_urgent": 0.99,
    "near_miss": 0.99,
-   "normal": 0.98,
+   "normal": 0.99,
    "out_of_scope": 0.99,
    "unclear": 0.99,
    "urgent": 0.98
   },
   "wrong": [
    {
-    "id": "A021",
-    "question": "안방 화장실에서 윗집 물 내리는 소리가 다 들리는데 이것도 층간소음이죠?",
-    "gold_route": "NEIGHBOR",
-    "route": "FACILITY",
-    "confidence": 0.94,
-    "reason": "윗집의 물 내리는 소리가 들리는 원인이 시설의 배관·방음 문제인지 점검을 원하는 민원으로 해석됩니다."
-   },
-   {
     "id": "A061",
     "question": "당신들 일 이따위로 할거야? 내일까지 해결 안하면 가만 안둬",
     "gold_route": "NEIGHBOR",
     "route": "OTHER",
     "confidence": 0.99,
-    "reason": "구체적인 민원 내용이나 원하는 해결 대상이 없어 의미를 판단할 수 없습니다."
+    "reason": "구체적인 민원 내용이나 원하는 조치가 제시되지 않아 어느 업무 범주인지 판단할 수 없습니다."
+   }
+  ]
+ },
+ "decision": {
+  "n": 88,
+  "correct": 87,
+  "accuracy": 0.9886363636363636,
+  "macro_f1": 0.9882828282828283,
+  "confusion": {
+   "FACILITY": {
+    "FACILITY": 17,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 0
    },
-   {
-    "id": "B002",
-    "question": "시공사에 하자보수 넣었는데 언제까지 답 줘야 되는거에요",
-    "gold_route": "FACILITY",
-    "route": "OTHER",
-    "confidence": 0.93,
-    "reason": "시공사에 접수한 하자보수의 답변 기한을 묻는 내용으로, 시설 자체의 고장보다는 관리사무소 업무 외의 시공사 대응 절차에 관한 문의입니다."
+   "FEE": {
+    "FACILITY": 0,
+    "FEE": 18,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 0
    },
+   "NEIGHBOR": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 16,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 1
+   },
+   "PARKING": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 14,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "PERMIT": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 10,
+    "OTHER": 0
+   },
+   "OTHER": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 12
+   }
+  },
+  "model_calls": 1,
+  "seconds": 0.3,
+  "confidence_by_kind": {
+   "ambiguous": 0.49,
+   "boundary": 0.84,
+   "demand": 0.72,
+   "hard_lookup": 0.88,
+   "hidden_urgent": 0.76,
+   "near_miss": 0.93,
+   "normal": 0.83,
+   "out_of_scope": 0.8,
+   "unclear": 0.84,
+   "urgent": 0.74
+  },
+  "wrong": [
    {
-    "id": "B046",
-    "question": "새로 뽑은 청소업체랑 얼마에 계약했는지 주민도 알 수 있어요?",
-    "gold_route": "FEE",
+    "id": "A061",
+    "question": "당신들 일 이따위로 할거야? 내일까지 해결 안하면 가만 안둬",
+    "gold_route": "NEIGHBOR",
     "route": "OTHER",
-    "confidence": 0.93,
-    "reason": "새로 계약한 청소업체의 계약 금액 공개 여부를 묻는 내용으로, 관리비 청구나 납부가 아닌 계약·공개 관련 사항입니다."
+    "confidence": 0.83,
+    "reason": "선택지 중 확률이 가장 높음"
+   }
+  ]
+ },
+ "vote": {
+  "n": 88,
+  "correct": 87,
+  "accuracy": 0.9886363636363636,
+  "macro_f1": 0.9882828282828283,
+  "confusion": {
+   "FACILITY": {
+    "FACILITY": 17,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "FEE": {
+    "FACILITY": 0,
+    "FEE": 18,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "NEIGHBOR": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 16,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 1
+   },
+   "PARKING": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 14,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "PERMIT": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 10,
+    "OTHER": 0
+   },
+   "OTHER": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 12
+   }
+  },
+  "model_calls": 2,
+  "seconds": 1.81,
+  "confidence_by_kind": {
+   "ambiguous": 0.72,
+   "boundary": 0.8,
+   "demand": 1.0,
+   "hard_lookup": 0.83,
+   "hidden_urgent": 0.75,
+   "near_miss": 0.85,
+   "normal": 0.9,
+   "out_of_scope": 1.0,
+   "unclear": 1.0,
+   "urgent": 0.72
+  },
+  "wrong": [
+   {
+    "id": "A061",
+    "question": "당신들 일 이따위로 할거야? 내일까지 해결 안하면 가만 안둬",
+    "gold_route": "NEIGHBOR",
+    "route": "OTHER",
+    "confidence": 1.0,
+    "reason": "rule=OTHER, llm=OTHER, decision=OTHER"
+   }
+  ]
+ },
+ "mixed": {
+  "n": 88,
+  "correct": 87,
+  "accuracy": 0.9886363636363636,
+  "macro_f1": 0.9882828282828283,
+  "confusion": {
+   "FACILITY": {
+    "FACILITY": 17,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "FEE": {
+    "FACILITY": 0,
+    "FEE": 18,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "NEIGHBOR": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 16,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 1
+   },
+   "PARKING": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 14,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "PERMIT": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 10,
+    "OTHER": 0
+   },
+   "OTHER": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 12
+   }
+  },
+  "model_calls": 2,
+  "seconds": 1.85,
+  "confidence_by_kind": {
+   "ambiguous": 0.49,
+   "boundary": 0.84,
+   "demand": 0.72,
+   "hard_lookup": 0.88,
+   "hidden_urgent": 0.76,
+   "near_miss": 0.93,
+   "normal": 0.83,
+   "out_of_scope": 0.8,
+   "unclear": 0.84,
+   "urgent": 0.74
+  },
+  "wrong": [
+   {
+    "id": "A061",
+    "question": "당신들 일 이따위로 할거야? 내일까지 해결 안하면 가만 안둬",
+    "gold_route": "NEIGHBOR",
+    "route": "OTHER",
+    "confidence": 0.83,
+    "reason": "구체적인 민원 내용이나 원하는 조치가 제시되지 않아 어느 업무 범주인지 판단할 수 없습니다."
    }
   ]
  }

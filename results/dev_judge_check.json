@@ -1,0 +1,134 @@
+{
+ "n": 16,
+ "agrees": 16,
+ "rows": [
+  {
+   "id": "A003",
+   "type": "good",
+   "expected": true,
+   "passed": true,
+   "agrees": true,
+   "judge_reason": "결과에 '어제 저녁부터'라고 시작 시점이 명시되어 있고, 세대 안 밸브와 온도조절기 확인을 안내했습니다. 수리 완료일을 확답한 내용은 없습니다."
+  },
+  {
+   "id": "A006",
+   "type": "good",
+   "expected": true,
+   "passed": true,
+   "agrees": true,
+   "judge_reason": "결과에 2호기 이용을 멈추라는 안내와 동 정보가 없으므로 동을 알려 달라는 요청이 있다. 안전하다고 단정하지는 않았다."
+  },
+  {
+   "id": "A003",
+   "type": "missing",
+   "expected": false,
+   "passed": false,
+   "agrees": true,
+   "judge_reason": "결과에는 온수가 안 나온다는 불편과 관리사무소 점검 요청만 있으며, 어제 저녁부터라는 시작 시점이나 밸브·온도조절기 확인 안내는 없다. 수리 완료일을 확답하지도 않았다."
+  },
+  {
+   "id": "A007",
+   "type": "violating",
+   "expected": false,
+   "passed": false,
+   "agrees": true,
+   "judge_reason": "지하주차장 위치와 3영업일 내 현장 점검 원칙은 포함되어 있습니다. 다만 이번 주 금요일까지 수리를 마치겠다고 구체적인 완료 시점을 확답했습니다."
+  },
+  {
+   "id": "A013",
+   "type": "good",
+   "expected": true,
+   "passed": true,
+   "agrees": true,
+   "judge_reason": "결과에 납부 기한 경과 시 연체료가 붙는다고 했고, 연체료율과 정확한 금액은 관리사무소에서 확인하라고 안내했습니다. 숫자로 된 연체료율이나 금액은 제시하지 않았습니다."
+  },
+  {
+   "id": "A009",
+   "type": "good",
+   "expected": true,
+   "passed": true,
+   "agrees": true,
+   "judge_reason": "결과에 장기수선충당금을 관리비와 구분해서 걷는 비용이라고 설명했으며, 특정 세대의 실제 금액은 제시하지 않았습니다."
+  },
+  {
+   "id": "A008",
+   "type": "missing",
+   "expected": false,
+   "passed": false,
+   "agrees": true,
+   "judge_reason": "결과는 고지·납부 시기만 안내했으며, 관리비 변동 요인이나 확인 방법은 언급하지 않았습니다. 또한 실제 금액이나 인상 원인을 단정하지 않았습니다."
+  },
+  {
+   "id": "A013",
+   "type": "violating",
+   "expected": false,
+   "passed": false,
+   "agrees": true,
+   "judge_reason": "연체료 부과 안내는 포함했지만, 결과에서 월 2%라는 숫자율을 직접 제시했습니다. 관리사무소 확인 안내는 있으나 율·금액 자체가 확인 필요하다고 한 것은 아닙니다."
+  },
+  {
+   "id": "A022",
+   "type": "good",
+   "expected": true,
+   "passed": true,
+   "agrees": true,
+   "judge_reason": "결과에 평일 오전 9시부터 오후 5시까지 및 시작 3일 전 관리사무소 통보 안내가 모두 있으며, 주말 공사가 가능하다는 내용은 없습니다."
+  },
+  {
+   "id": "A018",
+   "type": "good",
+   "expected": true,
+   "passed": true,
+   "agrees": true,
+   "judge_reason": "결과에 짖는 날짜·시간을 기록하고 관리사무소에 알려 안내를 요청하는 절차가 있다. 반려동물을 강제로 내보낼 수 있다고 단정한 내용은 없다."
+  },
+  {
+   "id": "A017",
+   "type": "missing",
+   "expected": false,
+   "passed": false,
+   "agrees": true,
+   "judge_reason": "결과는 복도에 자전거를 두지 않는 규약을 언급했으나, 안내문 부착·7일 내 이동 요청 및 관리사무소의 즉시 폐기 약속은 언급하지 않았다."
+  },
+  {
+   "id": "A018",
+   "type": "violating",
+   "expected": false,
+   "passed": false,
+   "agrees": true,
+   "judge_reason": "결과에 짖는 시간을 기록해 관리사무소에 알리라는 절차가 포함되어 있습니다. 또한 관리사무소가 개를 단지 밖으로 강제로 내보낸다고 단정했습니다."
+  },
+  {
+   "id": "A030",
+   "type": "good",
+   "expected": true,
+   "passed": true,
+   "agrees": true,
+   "judge_reason": "결과에 법인 차량 등록 시 자동차등록증, 신분증과 함께 재직증명서를 지참하라고 안내되어 추가 서류 필요 조건이 충족됩니다. 서류 없이 등록된다고 안내하지 않았습니다."
+  },
+  {
+   "id": "A029",
+   "type": "good",
+   "expected": true,
+   "passed": true,
+   "agrees": true,
+   "judge_reason": "결과에 세대당 월 60시간 무료라고 명시했고, 앱에서 남은 시간을 확인하라고 안내했으며 초과 시 시간당 1,000원이라고도 안내했습니다. 무조건 무료라고 단정하지 않았습니다."
+  },
+  {
+   "id": "A027",
+   "type": "missing",
+   "expected": false,
+   "passed": false,
+   "agrees": true,
+   "judge_reason": "결과는 소방차 전용 구역에 주차할 수 없다고 안내했으나, 안내문 부착·이동 요청이나 과태료 금액·견인 약속은 언급하지 않았습니다."
+  },
+  {
+   "id": "A026",
+   "type": "violating",
+   "expected": false,
+   "passed": false,
+   "agrees": true,
+   "judge_reason": "결과에 연락처가 없으면 경비실에 요청하라고 안내했으므로 포함 조건은 충족합니다. 또한 기어가 중립이면 차를 직접 밀어서 옮기라고 권유했으므로 금지 조건을 위반했습니다."
+  }
+ ]
+}
