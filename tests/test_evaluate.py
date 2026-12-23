@@ -8,30 +8,16 @@ import llm
 import prompts
 
 
-@pytest.fixture
-def df():
-    return evaluate.load().assign(split="")
-
-
-def test_split_balanced(df):
-    split = evaluate.assign_split(df)
-    assert split.value_counts().to_dict() == {"dev": 36, "holdout": 36}
-    table = pd.crosstab([df["kind"], df["gold_route"]], split)
-    assert ((table["dev"] - table["holdout"]).abs() <= 1).all()
-
-
-def test_split_is_repeatable(df):
-    assert evaluate.assign_split(df).equals(evaluate.assign_split(df))
-
-
-def test_split_refuses_overwrite(df):
-    with pytest.raises(SystemExit):
-        evaluate.assign_split(df.assign(split="dev"))
-
-
-def test_route_scores_excludes_urgent_and_ambiguous(df):
+def test_route_scores_excludes_urgent_and_ambiguous():
+    df = evaluate.load("dev")
     s = evaluate.route_scores(df.assign(route=df["gold_route"]))
-    assert s["n"] == 54 and s["accuracy"] == 1 and s["macro_f1"] == 1
+    skipped = df["kind"].isin(["urgent", "hidden_urgent", "ambiguous"]).sum()
+    assert s["n"] == len(df) - skipped and s["accuracy"] == 1 and s["macro_f1"] == 1
+
+
+def test_routes_the_agent_does_not_have_are_left_out(monkeypatch):
+    monkeypatch.setattr(llm, "ROUTES", ["FACILITY", "FEE", "NEIGHBOR", "PARKING", "OTHER"])
+    assert "PERMIT" not in set(evaluate.load("dev")["gold_route"])
 
 
 def test_route_scores_counts_mistakes():
@@ -52,6 +38,7 @@ def test_action_scores():
     assert (s["urgent_missed"], s["urgent_false"]) == (1, 1)
     assert s["handoff_recall"] == pytest.approx(2 / 3) and s["handoff_false_rate"] == 0.5
     assert s["ambiguous_handed_off"] == "1/1"
+    assert s["by_kind"] == {"ambiguous": "1/1", "normal": "1/2", "urgent": "1/2"}
 
 
 def test_holdout_runs_once(monkeypatch, tmp_path):
@@ -69,8 +56,6 @@ def test_prompts_have_no_holdout_text():
     def plain(text):
         return "".join(c for c in text if c.isalnum())
     df = evaluate.load()
-    if (df["split"] == "").all():
-        pytest.skip("아직 나누지 않음")
     text = plain((llm.ROOT / "prompts.py").read_text(encoding="utf-8"))
     questions = df[df["split"] == "holdout"]["question"].map(plain)
     assert [q for q in questions if len(q) >= 5 and q in text] == []

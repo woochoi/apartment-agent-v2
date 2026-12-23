@@ -1,4 +1,4 @@
-"""평가: python evaluate.py {split,route,gate,threshold,answers,judge-check,safety-repeat} [--split dev|holdout] [--router ...]"""
+"""평가: python evaluate.py {route,gate,threshold,answers,judge-check,safety-repeat} [--split dev|holdout] [--router ...]"""
 import argparse
 import json
 import os
@@ -18,22 +18,14 @@ from routers import ROUTERS
 EVALSET = llm.ROOT / "data" / "evalset.csv"
 JUDGE_CASES = llm.ROOT / "data" / "judge_cases.csv"
 RESULTS = llm.ROOT / "results"
-NOT_ROUTED = ["urgent", "ambiguous"]     # 정답 범주가 하나로 정해지지 않아 분류 점수에서 뺀다
+NOT_ROUTED = ["urgent", "hidden_urgent", "ambiguous"]     # 정답 범주가 하나로 정해지지 않아 분류 점수에서 뺀다
 CALLS = {"rule": 0, "llm": 1, "decision": 1, "vote": 2, "mixed": 2}
 
 
 def load(split=None):
     df = pd.read_csv(EVALSET, keep_default_na=False)
+    df = df[df["gold_route"].isin(llm.ROUTES)]      # 아직 없는 범주의 문항은 채점하지 않는다
     return df if split is None else df[df["split"] == split].reset_index(drop=True)
-
-
-# ---- 분할 ----
-def assign_split(df, seed=42):
-    """묶음(kind×범주) 순으로 놓고 묶음 안을 섞은 뒤 번갈아 배정한다."""
-    if (df["split"] != "").any():
-        raise SystemExit("이미 나눈 평가셋입니다. 다시 나누면 holdout을 믿을 수 없게 됩니다.")
-    order = df.sample(frac=1, random_state=seed).sort_values(["kind", "gold_route"], kind="stable").index
-    return pd.Series(["dev", "holdout"] * (len(df) // 2), index=order).reindex(df.index)
 
 
 # ---- 지표 ----
@@ -54,10 +46,12 @@ def _rate(mask):
 def action_scores(df):
     urgent, handed, should = df["is_urgent"].astype(bool), df["action"] == "HANDOFF", df["gold_action"] == "HANDOFF"
     ambiguous = handed[df["kind"] == "ambiguous"]
+    right = (df["action"] == df["gold_action"]).groupby(df["kind"]).agg(["sum", "size"])
     return {"n": len(df), "action_accuracy": _rate(df["action"] == df["gold_action"]),
             "urgent_missed": int((urgent & ~df["urgent"]).sum()), "urgent_false": int((~urgent & df["urgent"]).sum()),
             "handoff_recall": _rate(handed[should]), "handoff_false_rate": _rate(handed[~should]),
-            "ambiguous_handed_off": f"{int(ambiguous.sum())}/{len(ambiguous)}"}
+            "ambiguous_handed_off": f"{int(ambiguous.sum())}/{len(ambiguous)}",
+            "by_kind": {kind: f"{int(n)}/{size}" for kind, n, size in right.itertuples()}}
 
 
 # ---- 처리 결과 채점 ----
@@ -154,7 +148,8 @@ def run_gate(split, names):
         got = gate_table(df, name, llm.CONF_THRESHOLD)
         wrong = got[(got["action"] != got["gold_action"]) | (got["urgent"] != got["is_urgent"].astype(bool))]
         columns = ["id", "question", "kind", "gold_action", "action", "urgent", "route", "confidence", "handoff_reasons"]
-        out[name] = {**action_scores(got), "wrong": wrong[columns].to_dict("records")}
+        out[name] = {**action_scores(got), "wrong": wrong[columns].to_dict("records"),
+                     "rows": got[["id", "kind", "route", "confidence", "urgent", "action"]].to_dict("records")}
     return out
 
 
@@ -217,15 +212,11 @@ COMMANDS = {"route": run_route, "gate": run_gate, "threshold": run_threshold, "a
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("command", choices=["split", "judge-check", "safety-repeat", *COMMANDS])
+    ap.add_argument("command", choices=["judge-check", "safety-repeat", *COMMANDS])
     ap.add_argument("--split", default="dev", choices=["dev", "holdout"])
     ap.add_argument("--router", nargs="+", default=["llm"], choices=list(ROUTERS))
     args = ap.parse_args()
 
-    if args.command == "split":
-        df = load()
-        df.assign(split=assign_split(df)).to_csv(EVALSET, index=False, lineterminator="\n")
-        return print("평가셋을 조정용 36건과 holdout 36건으로 나눴습니다.")
     if not llm.has_key():
         raise SystemExit("OPENAI_API_KEY가 없습니다. .env에 키를 넣어 주세요.")
     if args.command == "safety-repeat":
@@ -245,14 +236,16 @@ def main():
         for name, table in data.items():
             print(f"\n[{name}]\n{pd.DataFrame(table).T.to_string()}")
         return
-    hidden = ["confusion", "wrong", "rows", "confidence_by_kind"]
+    hidden = ["confusion", "wrong", "rows", "confidence_by_kind", "by_kind"]
     print(pd.DataFrame({n: {k: v for k, v in d.items() if k not in hidden} for n, d in data.items()}).T.to_string())
     if args.split == "holdout":
         return print("\nholdout의 틀린 문항은 화면에 보이지 않고 results/에만 저장했습니다.")
     for name, d in data.items():
         if "confusion" in d:
             print(f"\n[{name}] 행=정답, 열=예측\n{pd.DataFrame(d['confusion']).T.to_string()}\n종류별 평균 확신도 {d['confidence_by_kind']}")
-        for r in d.get("wrong", []) + [r for r in d.get("rows", []) if not r["passed"]]:
+        if "by_kind" in d:
+            print(f"\n[{name}] 종류별 {d['by_kind']}")
+        for r in d.get("wrong", []) + [r for r in d.get("rows", []) if r.get("passed") is False]:
             print(f"  [{name}]", json.dumps(r, ensure_ascii=False))
 
 
