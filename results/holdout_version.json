@@ -1,0 +1,29 @@
+{
+ "route": {
+  "commit": "d19b9e8",
+  "threshold": 0.8,
+  "models": {
+   "classify": "gpt-5.6-luna",
+   "answer": "gpt-5.6-terra",
+   "judge": "gpt-5.6-terra"
+  }
+ },
+ "gate": {
+  "commit": "d19b9e8",
+  "threshold": 0.8,
+  "models": {
+   "classify": "gpt-5.6-luna",
+   "answer": "gpt-5.6-terra",
+   "judge": "gpt-5.6-terra"
+  }
+ },
+ "answers": {
+  "commit": "d19b9e8",
+  "threshold": 0.8,
+  "models": {
+   "classify": "gpt-5.6-luna",
+   "answer": "gpt-5.6-terra",
+   "judge": "gpt-5.6-terra"
+  }
+ }
+}

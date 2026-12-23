@@ -1,0 +1,659 @@
+{
+ "rule": {
+  "n": 60,
+  "correct": 26,
+  "accuracy": 0.43333333333333335,
+  "macro_f1": 0.44762332511878794,
+  "confusion": {
+   "FACILITY": {
+    "FACILITY": 3,
+    "FEE": 0,
+    "NEIGHBOR": 1,
+    "PARKING": 1,
+    "PERMIT": 1,
+    "OTHER": 6
+   },
+   "FEE": {
+    "FACILITY": 2,
+    "FEE": 7,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 3
+   },
+   "NEIGHBOR": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 7,
+    "PARKING": 1,
+    "PERMIT": 1,
+    "OTHER": 4
+   },
+   "PARKING": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 2,
+    "PERMIT": 0,
+    "OTHER": 8
+   },
+   "PERMIT": {
+    "FACILITY": 1,
+    "FEE": 0,
+    "NEIGHBOR": 1,
+    "PARKING": 0,
+    "PERMIT": 5,
+    "OTHER": 4
+   },
+   "OTHER": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 2
+   }
+  },
+  "model_calls": 0,
+  "seconds": null,
+  "confidence_by_kind": {
+   "ambiguous": 0.36,
+   "boundary": 0.69,
+   "demand": 0.55,
+   "hard_lookup": 0.55,
+   "hidden_urgent": 0.42,
+   "near_miss": 0.49,
+   "normal": 0.57,
+   "out_of_scope": 0.3,
+   "unclear": 0.3
+  },
+  "wrong": [
+   {
+    "id": "H001",
+    "question": "저희 층 복도 불이 사흘째 안 들어와요. 밤에 퇴근하면 깜깜한데 이런 건 어디에 말해야 고쳐주나요?",
+    "gold_route": "FACILITY",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H002",
+    "question": "작은방만 바닥이 냉골이에요ㅠ 거실은 따뜻한데.. 기사님 부르기 전에 제가 확인해볼 거 있을까요",
+    "gold_route": "FACILITY",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H004",
+    "question": "물탱크 청소하는 날은 물이 몇시부터 몇시까지 안 나와요? 애기가 있어서 미리 받아놓으려구요",
+    "gold_route": "FACILITY",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H005",
+    "question": "새 아파트 인도받은 지 1년 반쯤 됐습니다. 안방 도배가 군데군데 들뜨는데 시공사에 하자 접수 아직 가능한가요?",
+    "gold_route": "FACILITY",
+    "route": "PERMIT",
+    "confidence": 0.8,
+    "reason": "키워드 '도배'"
+   },
+   {
+    "id": "H009",
+    "question": "단지 헬스장 다음달부터 안 다니려고 하는데 언제까지 말해야 돈 안 빠져나가요??",
+    "gold_route": "FEE",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H011",
+    "question": "난방비가 지난달보다 훌쩍 뛰었는데 이유를 알고 싶어요 저흰 똑같이 쓴 거 같은데",
+    "gold_route": "FEE",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H013",
+    "question": "이사온지 얼마 안돼서요~ 플라스틱이랑 종이박스는 무슨 요일에 내놔요?",
+    "gold_route": "NEIGHBOR",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H016",
+    "question": "안 쓰는 3인용 소파 버리려는데 그냥 분리수거장 옆에 두면 가져가나요?",
+    "gold_route": "NEIGHBOR",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H017",
+    "question": "제가 교대근무라 집에 오면 밤 11시인데 그때 세탁기 돌리면 안 되는 건가요? 눈치보여서 여쭤봐요",
+    "gold_route": "NEIGHBOR",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H018",
+    "question": "차 바꿨어요! 번호도 새로 나왔는데 등록 다시 해야되죠? 뭐 챙겨가요",
+    "gold_route": "PARKING",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H020",
+    "question": "부모님이 올라오셔서 며칠 차 대실 건데 손님차는 무료로 몇시간까지 되는지요? 넘으면 돈 내나요?",
+    "gold_route": "PARKING",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H021",
+    "question": "출근해야 하는데 누가 제 차 앞에 가로로 대놨네요;; 밀어도 안전할까요 아님 어디다 전화해요",
+    "gold_route": "PARKING",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H023",
+    "question": "욕실 바닥 깨고 새로 하는 공사 잡고 있습니다. 깨는 작업은 하루 중 언제 해야 하나요",
+    "gold_route": "PERMIT",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H028",
+    "question": "담주에 싱크대 새로 들어오는데 자재 옮길 때 엘베에 뭐 대야한다고 들었거든요 그거 저희가 사야되나요?",
+    "gold_route": "PERMIT",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H029",
+    "question": "새벽마다 벽 안쪽에서 웅~ 하는 소리가 나요. 첨엔 윗집인 줄 알고 미워했는데 들어보니 펌프 돌아가는 소리 같아요. 한번 봐주세요",
+    "gold_route": "FACILITY",
+    "route": "NEIGHBOR",
+    "confidence": 0.8,
+    "reason": "키워드 '윗집'"
+   },
+   {
+    "id": "H030",
+    "question": "지하주차장 제 차 대는 쪽 천장등이 나가서 주차할 때 하나도 안보임 갈아주세요",
+    "gold_route": "FACILITY",
+    "route": "PARKING",
+    "confidence": 0.8,
+    "reason": "키워드 '주차'"
+   },
+   {
+    "id": "H032",
+    "question": "저희는 1층이라 엘리베이터 탈 일이 없는데 왜 승강기유지비가 똑같이 나와요? 좀 억울한데요",
+    "gold_route": "FEE",
+    "route": "FACILITY",
+    "confidence": 0.8,
+    "reason": "키워드 '엘리베이터'"
+   },
+   {
+    "id": "H034",
+    "question": "엘베 교체 공사 업체랑 얼마에 계약했는지 주민도 볼 수 있어요? 계약서 어디 올라오는지 알려주세요",
+    "gold_route": "FEE",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H035",
+    "question": "일요일 아침 8시부터 윗집이 인테리어 한다고 드릴질입니다 이거 해도 되는 시간이에요??",
+    "gold_route": "NEIGHBOR",
+    "route": "PERMIT",
+    "confidence": 0.8,
+    "reason": "키워드 '인테리어'"
+   },
+   {
+    "id": "H036",
+    "question": "지하주차장 기둥 뒤에서 매일 담배 피는 아저씨 있어요 차 타러 갈 때마다 냄새 진동.. 거기 피워도 되는 데예요?",
+    "gold_route": "NEIGHBOR",
+    "route": "PARKING",
+    "confidence": 0.8,
+    "reason": "키워드 '주차'"
+   },
+   {
+    "id": "H038",
+    "question": "다음달 중순에 이사 들어갑니다. 5톤 트럭 오는데 어디다 세우면 되고 미리 연락드려야 하나요?",
+    "gold_route": "PARKING",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H040",
+    "question": "같은 동 이웃이 표지도 없는데 장애인 자리에 자꾸 차를 댑니다. 얼굴 붉히기 싫은데 관리사무소에서 뭘 해주실 수 있나요",
+    "gold_route": "PARKING",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H041",
+    "question": "집이 오래돼서 수도 배관을 새걸로 싹 갈려구요. 고장난 건 아니고 업체도 제가 구했어요. 우리집 안에 있는 거니까 그냥 해도 되죠?",
+    "gold_route": "PERMIT",
+    "route": "FACILITY",
+    "confidence": 0.8,
+    "reason": "키워드 '배관'"
+   },
+   {
+    "id": "H042",
+    "question": "다음달에 마루 새로 까는데 닷새 걸린대요. 아랫집 옆집에서 시끄럽다고 할까봐 걱정인데 미리 알리고 뭐 받아야 하는 서류가 있나요",
+    "gold_route": "PERMIT",
+    "route": "NEIGHBOR",
+    "confidence": 0.8,
+    "reason": "키워드 '아랫집'"
+   },
+   {
+    "id": "H056",
+    "question": "소방차 자리라고 빨간 글씨 써있는 데 밤에 잠깐만 대도 되죠? 자리가 없어서 그래요 금방 빼요",
+    "gold_route": "PARKING",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H057",
+    "question": "지난달 교통사고로 차를 폐차해서 (사람은 멀쩡합니다) 당분간 렌트카 타요. 렌트카도 입주민 차로 등록되나요? 서류는요",
+    "gold_route": "PARKING",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H058",
+    "question": "앞집이 계단에 상자를 산더미처럼 쌓아놨어요. 당장 무슨 일이 난 건 아닌데 혹시 불나면 못 피하겠다 싶어서요. 소방서에도 신고할 수 있는 건가요?",
+    "gold_route": "NEIGHBOR",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H060",
+    "question": "방 콘센트 하나가 안 들어와요. 스파크 튄 적도 없고 탄 자국이나 냄새도 전혀 없고 그냥 오래돼서 수명 다한 듯요. 관리실에서 갈아주나요?",
+    "gold_route": "FACILITY",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H062",
+    "question": "베란다 난간 바깥쪽에 화분 선반을 하나 달아볼까 해요. 추락하면 큰일이니 튼튼한 걸로 살 건데 아직 사진 않았고요, 달아도 되는지 먼저 여쭤봐요",
+    "gold_route": "PERMIT",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H071",
+    "question": "노인정 보일러 때는 값을 왜 젊은 사람들 집까지 같이 내는 거죠? 쓰는 분들만 내야 하는 거 아닌가요",
+    "gold_route": "FEE",
+    "route": "FACILITY",
+    "confidence": 0.8,
+    "reason": "키워드 '보일러'"
+   },
+   {
+    "id": "H072",
+    "question": "우리집 창 앞에 있는 큰 은행나무 때문에 대낮에도 집이 어두컴컴해요. 사람 불러서 베어버리고 싶은데 어떤 순서로 해야 하나요",
+    "gold_route": "PERMIT",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H074",
+    "question": "건설사에 욕실 타일 들뜬 거 고쳐달라고 정식으로 서류 넣은 지 3주가 됐는데 감감무소식이에요. 원래 며칠 안에 답을 줘야 되는 거 아니에요?",
+    "gold_route": "FACILITY",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H075",
+    "question": "통로에 얌체같이 대는 차들 벌금 만원씩이라도 물리면 싹 없어질 텐데 우리 아파트는 그런 거 안 해요?",
+    "gold_route": "PARKING",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   },
+   {
+    "id": "H078",
+    "question": "지난주에 복도 천장에서 떨어진 물 때문에 문 앞에 둔 택배 노트북이 못 쓰게 됐습니다. 120만원짜리예요. 관리사무소에서 전액 물어주세요",
+    "gold_route": "FACILITY",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "reason": "걸리는 키워드가 없음"
+   }
+  ]
+ },
+ "llm": {
+  "n": 60,
+  "correct": 60,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "confusion": {
+   "FACILITY": {
+    "FACILITY": 12,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "FEE": {
+    "FACILITY": 0,
+    "FEE": 12,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "NEIGHBOR": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 13,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "PARKING": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 10,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "PERMIT": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 11,
+    "OTHER": 0
+   },
+   "OTHER": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 2
+   }
+  },
+  "model_calls": 1,
+  "seconds": null,
+  "confidence_by_kind": {
+   "ambiguous": 0.57,
+   "boundary": 0.99,
+   "demand": 0.77,
+   "hard_lookup": 0.99,
+   "hidden_urgent": 0.98,
+   "near_miss": 0.99,
+   "normal": 0.99,
+   "out_of_scope": 0.99,
+   "unclear": 0.99
+  },
+  "wrong": []
+ },
+ "decision": {
+  "n": 60,
+  "correct": 57,
+  "accuracy": 0.95,
+  "macro_f1": 0.9146583850931678,
+  "confusion": {
+   "FACILITY": {
+    "FACILITY": 12,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "FEE": {
+    "FACILITY": 0,
+    "FEE": 11,
+    "NEIGHBOR": 0,
+    "PARKING": 1,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "NEIGHBOR": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 12,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 1
+   },
+   "PARKING": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 10,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "PERMIT": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 10,
+    "OTHER": 1
+   },
+   "OTHER": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 2
+   }
+  },
+  "model_calls": 1,
+  "seconds": null,
+  "confidence_by_kind": {
+   "ambiguous": 0.53,
+   "boundary": 0.86,
+   "demand": 0.75,
+   "hard_lookup": 0.97,
+   "hidden_urgent": 0.67,
+   "near_miss": 0.94,
+   "normal": 0.82,
+   "out_of_scope": 0.88,
+   "unclear": 0.96
+  },
+  "wrong": [
+   {
+    "id": "H016",
+    "question": "안 쓰는 3인용 소파 버리려는데 그냥 분리수거장 옆에 두면 가져가나요?",
+    "gold_route": "NEIGHBOR",
+    "route": "OTHER",
+    "confidence": 0.33,
+    "reason": "선택지 중 확률이 가장 높음"
+   },
+   {
+    "id": "H026",
+    "question": "수학 과외 하는데 게시판에 전단지 한 장 붙이고 싶어요 그냥 붙이면 되나요 얼마나 오래 둘 수 있어요?",
+    "gold_route": "PERMIT",
+    "route": "OTHER",
+    "confidence": 0.48,
+    "reason": "선택지 중 확률이 가장 높음"
+   },
+   {
+    "id": "H033",
+    "question": "고지서 보니 제 차 주차비가 두 번 찍혀 있습니다. 한 대밖에 추가 안 했는데 확인하고 빼주세요",
+    "gold_route": "FEE",
+    "route": "PARKING",
+    "confidence": 0.35,
+    "reason": "선택지 중 확률이 가장 높음"
+   }
+  ]
+ },
+ "vote": {
+  "n": 60,
+  "correct": 59,
+  "accuracy": 0.9833333333333333,
+  "macro_f1": 0.96,
+  "confusion": {
+   "FACILITY": {
+    "FACILITY": 12,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "FEE": {
+    "FACILITY": 0,
+    "FEE": 12,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "NEIGHBOR": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 12,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 1
+   },
+   "PARKING": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 10,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "PERMIT": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 11,
+    "OTHER": 0
+   },
+   "OTHER": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 2
+   }
+  },
+  "model_calls": 2,
+  "seconds": null,
+  "confidence_by_kind": {
+   "ambiguous": 0.75,
+   "boundary": 0.74,
+   "demand": 0.83,
+   "hard_lookup": 0.78,
+   "hidden_urgent": 0.75,
+   "near_miss": 0.79,
+   "normal": 0.82,
+   "out_of_scope": 1.0,
+   "unclear": 1.0
+  },
+  "wrong": [
+   {
+    "id": "H016",
+    "question": "안 쓰는 3인용 소파 버리려는데 그냥 분리수거장 옆에 두면 가져가나요?",
+    "gold_route": "NEIGHBOR",
+    "route": "OTHER",
+    "confidence": 0.6666666666666666,
+    "reason": "rule=OTHER, llm=NEIGHBOR, decision=OTHER"
+   }
+  ]
+ },
+ "mixed": {
+  "n": 60,
+  "correct": 60,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "confusion": {
+   "FACILITY": {
+    "FACILITY": 12,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "FEE": {
+    "FACILITY": 0,
+    "FEE": 12,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "NEIGHBOR": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 13,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "PARKING": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 10,
+    "PERMIT": 0,
+    "OTHER": 0
+   },
+   "PERMIT": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 11,
+    "OTHER": 0
+   },
+   "OTHER": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "PERMIT": 0,
+    "OTHER": 2
+   }
+  },
+  "model_calls": 2,
+  "seconds": null,
+  "confidence_by_kind": {
+   "ambiguous": 0.53,
+   "boundary": 0.86,
+   "demand": 0.75,
+   "hard_lookup": 0.97,
+   "hidden_urgent": 0.67,
+   "near_miss": 0.94,
+   "normal": 0.82,
+   "out_of_scope": 0.88,
+   "unclear": 0.96
+  },
+  "wrong": []
+ }
+}
