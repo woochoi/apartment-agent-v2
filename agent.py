@@ -1,4 +1,4 @@
-"""민원 처리 그래프: safety -> classify -> gate -> 범주별 처리 -> verify."""
+"""민원 처리 그래프: safety, classify, handoff_check를 동시에 -> gate -> 범주별 처리 -> verify."""
 import re
 from typing import Literal, Optional, TypedDict
 
@@ -16,6 +16,7 @@ class State(TypedDict, total=False):
     urgent: bool
     urgent_reason: Optional[str]
     safety_failed: bool             # 긴급 여부를 모델로 확인하지 못함
+    flags: list[str]                # 직원이 확인할 이유
     route: str
     confidence: float
     reason: str
@@ -82,13 +83,19 @@ def find_handoff_reasons(question):
     return [label for key, label in HANDOFF_LABELS.items() if getattr(d, key)]
 
 
+def handoff_check(state):
+    if keyword_urgent(state["question"]):       # 긴급으로 정해졌으므로 부르지 않는다
+        return {"flags": []}
+    return {"flags": find_handoff_reasons(state["question"])}
+
+
 def make_gate(threshold):
     """범주는 바꾸지 않고, 처리할지 넘길지만 정한다."""
     def gate(state):
         if state["urgent"]:
             return {"action": "HANDOFF", "handoff_reasons": [f"긴급: {state['urgent_reason']}"]}
         reasons = ["긴급 여부를 확인하지 못함"] if state["safety_failed"] else []
-        reasons += find_handoff_reasons(state["question"])
+        reasons += state["flags"]
         if state["confidence"] < threshold:
             reasons.append(f"분류 확신도가 낮음 ({state['confidence']:.2f})")
         if reasons:
@@ -198,6 +205,7 @@ def build(classify=routers.llm_classify, threshold=llm.CONF_THRESHOLD):
     g = StateGraph(State)
     g.add_node("safety", safety)
     g.add_node("classify", classify)
+    g.add_node("handoff_check", handoff_check)
     g.add_node("gate", make_gate(threshold))
     for node in (emergency, handoff, out_of_scope):
         g.add_node(node.__name__, node)
@@ -206,9 +214,10 @@ def build(classify=routers.llm_classify, threshold=llm.CONF_THRESHOLD):
     for route in SCHEMAS:
         g.add_node(route, make_handler(route))
         g.add_edge(route, "verify")
-    g.add_edge(START, "safety")
-    g.add_edge("safety", "classify")
-    g.add_edge("classify", "gate")
+    checks = ["safety", "classify", "handoff_check"]
+    for node in checks:
+        g.add_edge(START, node)
+    g.add_edge(checks, "gate")      # 셋이 모두 끝난 뒤에 판단한다
     g.add_conditional_edges("gate", after_gate, ["emergency", "handoff", "out_of_scope", *SCHEMAS])
     g.add_conditional_edges("verify", lambda s: "handoff" if s["action"] == "HANDOFF" else END, ["handoff", END])
     return g.compile()

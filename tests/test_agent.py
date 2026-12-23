@@ -239,3 +239,33 @@ def test_still_not_covered_goes_to_staff(monkeypatch):
 
 def test_emergency_reply_covers_threats_and_night():
     assert "당직" in prompts.EMERGENCY_REPLY and "위협" in prompts.EMERGENCY_REPLY
+
+
+# ---- 동시 실행 ----
+def test_three_checks_run_at_the_same_time(monkeypatch):
+    """셋이 모두 시작해야 지나갈 수 있는 문을 둔다. 차례로 실행하면 시간이 지나 실패한다."""
+    import threading
+    door = threading.Barrier(3, timeout=3)
+    answers = {"SafetyCheck": dict(evidence="없음", urgent=False), "RouteDecision": dict(reason="t", route="OTHER", confidence=0.99),
+               "HandoffCheck": dict(evidence="없음", compensation=False, legal=False, repeated=False, hostile=False, unclear=False)}
+
+    def fake(model, system, user, schema):
+        door.wait()
+        return schema(**answers[schema.__name__])
+    monkeypatch.setattr(llm, "parse", fake)
+    assert agent.build().invoke({"question": "날씨 어때요"})["action"] == "OUT_OF_SCOPE"
+
+
+def test_failed_handoff_check_keeps_the_other_results(model):
+    model(HandoffCheck=None, SafetyCheck=dict(urgent=True, evidence="위험"))
+    s = run()
+    assert s["urgent"] and s["reply"] == prompts.EMERGENCY_REPLY and s["route"] == "FACILITY"
+    model(HandoffCheck=None)
+    s = run()
+    assert s["action"] == "HANDOFF" and "확인하지 못함" in s["staff_summary"]
+
+
+def test_urgent_reason_comes_first_even_with_other_flags(model):
+    model(HandoffCheck=dict(hostile=True), SafetyCheck=dict(urgent=True, evidence="위협받음"))
+    s = run("이웃이 위협해요 관리실은 뭐하는 거야")
+    assert s["urgent"] and s["handoff_reasons"] == ["긴급: 위협받음"] and s["reply"] == prompts.EMERGENCY_REPLY

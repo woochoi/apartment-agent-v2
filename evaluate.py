@@ -134,6 +134,7 @@ def decide_action(question, classify, threshold):
     state = {"question": question}
     state |= agent.safety(state)
     state |= classify(state)
+    state |= agent.handoff_check(state)
     return state | agent.make_gate(threshold)(state)
 
 
