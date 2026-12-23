@@ -122,3 +122,12 @@ def test_refused_work_is_not_shown_as_an_application(screen, monkeypatch):
     monkeypatch.setitem(STATES, "permit", refused)
     at = submit(screen[0]("permit"), "난간 밖에 달고 싶어요")
     assert [h.value for h in at.subheader] == ["신청 전에 확인할 내용"]
+
+
+def test_time_ranges_are_not_struck_through(screen, monkeypatch):
+    """마크다운에서 물결표 둘 사이의 글은 취소선이 된다."""
+    hours = "평일 09:00~17:00, 큰 소리는 10:00~16:00"
+    monkeypatch.setitem(STATES, "permit", {**STATES["permit"], "reply": hours, "result": {**STATES["permit"]["result"], "documents": [hours], "schedule": hours}})
+    at = submit(screen[0]("permit"), "바닥을 새로 깔고 싶어요")
+    texts = [e.value for e in [*at.success, *at.markdown] if "09:00" in e.value]
+    assert len(texts) == 3 and all(t.count("\\~") == t.count("~") for t in texts)

@@ -29,15 +29,21 @@ def graph():
     return agent.build()
 
 
+def plain(text):
+    """마크다운에서 물결표 둘 사이의 글이 취소선이 되지 않게 한다."""
+    return text.replace("~", "\\~")
+
+
 def show_status(s):
+    reply = plain(s["reply"])
     if s["urgent"]:
-        st.error(f"**■ 긴급**\n\n{s['reply']}")
+        st.error(f"**■ 긴급**\n\n{reply}")
     elif s["action"] == "HANDOFF":
-        st.warning(f"**▲ 직원 확인 필요**\n\n{s['reply']}")
+        st.warning(f"**▲ 직원 확인 필요**\n\n{reply}")
     elif s["action"] == "OUT_OF_SCOPE":
-        st.info(f"**범위 밖**\n\n{s['reply']}")
+        st.info(f"**범위 밖**\n\n{reply}")
     else:
-        st.success(f"**● 안내 완료**\n\n{s['reply']}")
+        st.success(f"**● 안내 완료**\n\n{reply}")
     route, confidence, handed = st.columns(3)
     route.metric("범주", ROUTE_NAMES[s["route"]])
     confidence.metric("확신도", f"{s['confidence']:.2f}")
@@ -52,23 +58,23 @@ def show_result(s):
             continue
         if isinstance(value, list):
             mark = "1." if key == "steps" else "-"
-            st.markdown(f"**{FIELD_NAMES[key]}**\n\n" + "\n".join(f"{mark} {v}" for v in value))
+            st.markdown(f"**{FIELD_NAMES[key]}**\n\n" + "\n".join(f"{mark} {plain(v)}" for v in value))
         else:
-            st.markdown(f"**{FIELD_NAMES[key]}** {value}")
+            st.markdown(f"**{FIELD_NAMES[key]}** {plain(value)}")
     if notice := s["result"].get("notice_draft"):
         st.markdown("**이웃에게 보낼 안내문 초안**")
         st.code(notice, language=None, wrap_lines=True)
     if s["other_request"]:
-        st.info(f"함께 적으신 다른 용건은 따로 입력해 주세요: {s['other_request']}")
+        st.info(f"함께 적으신 다른 용건은 따로 입력해 주세요: {plain(s['other_request'])}")
 
 
 def show_grounds(s):
     with st.expander("분류 이유와 근거 조항"):
-        st.markdown(f"**분류 이유** {s['reason']}")
+        st.markdown(f"**분류 이유** {plain(s['reason'])}")
         if s["handoff_reasons"]:
             st.markdown(f"**넘긴 이유** {', '.join(s['handoff_reasons'])}")
         for clause_id in s["evidence"]:
-            text = (rulebook.clause(clause_id) or clause_id).replace("~", "\\~")     # 물결표 둘은 취소선이 된다
+            text = plain(rulebook.clause(clause_id) or clause_id)
             st.markdown(text.replace("### ", "**", 1).replace("\n", "**\n\n", 1))
 
 
