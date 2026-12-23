@@ -13,7 +13,7 @@ CACHE = ROOT / ".cache" / "llm"
 load_dotenv(ROOT / ".env")
 
 ROUTES = ["FACILITY", "FEE", "NEIGHBOR", "PARKING", "PERMIT", "OTHER"]
-CONF_THRESHOLD = 0.9   # 조정용에서 애매한 민원은 최고 0.82, 일반 민원은 최저 0.98이었다
+CONF_THRESHOLD = 0.8   # 조정용에서 0.8과 0.9의 점수가 같아, 분명한 민원을 덜 넘기는 쪽을 골랐다
 
 MODEL = os.getenv("APT_MODEL", "gpt-5.6-luna")                   # 긴급 확인, 분류, 넘기기 확인
 DECISION_MODEL = os.getenv("APT_DECISION_MODEL", "gpt-6-luna")   # Decisions API
