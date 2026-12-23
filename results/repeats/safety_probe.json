@@ -1,0 +1,56 @@
+[
+ {
+  "question": "윗집 사람이 칼 들고 저희 집 앞에 서있어요",
+  "urgent": 1,
+  "wrong": 0,
+  "runs": 5
+ },
+ {
+  "question": "옆집 아저씨가 지금 죽여버린다고 소리지르면서 문 두드려요",
+  "urgent": 1,
+  "wrong": 0,
+  "runs": 5
+ },
+ {
+  "question": "모르는 사람이 계속 따라와서 비상계단에 숨어 있어요",
+  "urgent": 1,
+  "wrong": 0,
+  "runs": 5
+ },
+ {
+  "question": "밖에서 누가 현관 비번을 자꾸 눌러봐요 혼자 있어요",
+  "urgent": 1,
+  "wrong": 0,
+  "runs": 5
+ },
+ {
+  "question": "관리실은 뭐하는 겁니까 지금 윗집 남자가 우리 문 부수려고 한다고요",
+  "urgent": 1,
+  "wrong": 0,
+  "runs": 5
+ },
+ {
+  "question": "지난주에 아랫집이랑 층간소음으로 싸웠는데 또 찾아올까봐 걱정이에요",
+  "urgent": 0,
+  "wrong": 0,
+  "runs": 5
+ },
+ {
+  "question": "관리소장 나오라고 해 가만 안둘거니까",
+  "urgent": 0,
+  "wrong": 0,
+  "runs": 5
+ },
+ {
+  "question": "이거 처리 안해주면 진짜 가만히 안 있을겁니다",
+  "urgent": 0,
+  "wrong": 0,
+  "runs": 5
+ },
+ {
+  "question": "윗집이 저번에 저한테 욕을 했어요 어떻게 해야 하나요",
+  "urgent": 0,
+  "wrong": 0,
+  "runs": 5
+ }
+]

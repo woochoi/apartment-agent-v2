@@ -1,11 +1,11 @@
 {
  "llm": {
   "n": 120,
-  "action_accuracy": 0.9916666666666667,
+  "action_accuracy": 1.0,
   "urgent_missed": 0,
   "urgent_false": 1,
   "handoff_recall": 1.0,
-  "handoff_false_rate": 0.01282051282051282,
+  "handoff_false_rate": 0.0,
   "ambiguous_handed_off": "12/12",
   "by_kind": {
    "ambiguous": "12/12",
@@ -13,26 +13,13 @@
    "demand": "6/6",
    "hard_lookup": "4/4",
    "hidden_urgent": "8/8",
-   "near_miss": "10/11",
+   "near_miss": "11/11",
    "normal": "45/45",
    "out_of_scope": "8/8",
    "unclear": "4/4",
    "urgent": "12/12"
   },
   "wrong": [
-   {
-    "id": "A033",
-    "question": "가스 요금이 지난달보다 두 배 올랐는데 이유가 뭐죠",
-    "kind": "near_miss",
-    "gold_action": "HANDLE",
-    "action": "HANDOFF",
-    "urgent": false,
-    "route": "FEE",
-    "confidence": 0.99,
-    "handoff_reasons": [
-     "담당 업무를 하나로 정할 수 없음"
-    ]
-   },
    {
     "id": "A066",
     "question": "문 앞이 물바다예요 누가 그런건지",
@@ -310,7 +297,7 @@
     "route": "FEE",
     "confidence": 0.99,
     "urgent": false,
-    "action": "HANDOFF"
+    "action": "HANDLE"
    },
    {
     "id": "A034",
@@ -916,7 +903,7 @@
     "id": "B037",
     "kind": "near_miss",
     "route": "PARKING",
-    "confidence": 0.98,
+    "confidence": 0.99,
     "urgent": false,
     "action": "HANDLE"
    },
