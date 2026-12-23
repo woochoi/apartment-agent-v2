@@ -14,6 +14,8 @@ STATES = {
                "result": dict(location="3층 복도", symptom="등 꺼짐", since="모름", ownership="공용", missing_info=["동"])},
     "handoff": {**BASE, "action": "HANDOFF", "handoff_reasons": ["보상 요구"], "reply": prompts.HANDOFF_REPLY, "staff_summary": "확인할 이유: 보상 요구"},
     "urgent": {**BASE, "action": "HANDOFF", "urgent": True, "handoff_reasons": ["긴급: 가스"], "reply": prompts.EMERGENCY_REPLY, "staff_summary": "긴급"},
+    "permit": {**BASE, "route": "PERMIT", "reply": "동의가 필요합니다.", "evidence": ["제7-4조"],
+               "result": dict(work="창틀 교체", location="거실", schedule="모름", procedure="관리사무소 동의", documents=["공사 신청서"], missing_info=[])},
     "out": {**BASE, "route": "OTHER", "action": "OUT_OF_SCOPE", "reply": prompts.OUT_OF_SCOPE_REPLY},
 }
 
@@ -95,3 +97,8 @@ def test_clause_times_are_not_struck_through(screen, monkeypatch):
     monkeypatch.setitem(STATES, "handle", {**STATES["handle"], "evidence": ["제1-1조"]})
     text = shown(submit(screen[0]("handle"), "운영 시간이 궁금해요"))
     assert "18:00" in text and "~" not in text.replace("\\~", "")
+
+
+def test_shows_permit_draft(screen):
+    text = shown(submit(screen[0]("permit"), "창틀을 바꾸려고요"))
+    assert "범주 공사·동의 신청" in text and "관리사무소 동의" in text and "공사 신청서" in text and "실제로 접수되지 않" in text

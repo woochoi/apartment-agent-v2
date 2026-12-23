@@ -165,7 +165,17 @@ class ParkingAnswer(Handled):
     required_info: list[str]
 
 
-SCHEMAS = {"FACILITY": RepairTicket, "FEE": FeeAnswer, "NEIGHBOR": NeighborGuide, "PARKING": ParkingAnswer}
+class PermitDraft(Handled):
+    work: str
+    location: str
+    schedule: str
+    procedure: Literal["관리사무소 동의", "지자체 허가·신고", "할 수 없음", "확인 필요"]
+    documents: list[str]
+    missing_info: list[str]
+
+
+SCHEMAS = {"FACILITY": RepairTicket, "FEE": FeeAnswer, "NEIGHBOR": NeighborGuide, "PARKING": ParkingAnswer,
+           "PERMIT": PermitDraft}
 
 
 def make_handler(route):

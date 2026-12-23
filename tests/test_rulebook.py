@@ -4,7 +4,7 @@ import pytest
 
 import rulebook
 
-ROUTES = ["FACILITY", "FEE", "NEIGHBOR", "PARKING"]
+ROUTES = ["FACILITY", "FEE", "NEIGHBOR", "PARKING", "PERMIT"]
 
 
 @pytest.mark.parametrize("route", ROUTES)

@@ -7,7 +7,7 @@ import prompts
 import routers
 import rulebook
 
-HANDLED = ["FACILITY", "FEE", "NEIGHBOR", "PARKING"]
+HANDLED = ["FACILITY", "FEE", "NEIGHBOR", "PARKING", "PERMIT"]
 
 
 @pytest.fixture
@@ -32,6 +32,8 @@ def model(monkeypatch):
                                       evidence=["제4-1조"], other_request=None),
                 "ParkingAnswer": dict(steps=["등록"], required_info=["차량 번호"], not_covered=False, reply="안내",
                                       evidence=["제5-1조"], other_request=None),
+                "PermitDraft": dict(work="창틀 교체", location="거실", schedule="모름", procedure="관리사무소 동의", documents=["공사 신청서"],
+                                    missing_info=["업체"], not_covered=False, reply="안내", evidence=["제7-1조"], other_request=None),
             }
             name = schema.__name__
             if name in overrides and overrides[name] is None:
@@ -174,7 +176,8 @@ def test_decision_failure_has_zero_confidence(monkeypatch):
 
 
 @pytest.mark.parametrize("q,route", [("복도 등이 고장 났어요", "FACILITY"), ("관리비 고지서가 안 왔어요", "FEE"),
-                                     ("윗집 층간소음이 심해요", "NEIGHBOR"), ("방문 차량 등록이요", "PARKING"), ("점심 뭐 먹죠", "OTHER")])
+                                     ("윗집 층간소음이 심해요", "NEIGHBOR"), ("방문 차량 등록이요", "PARKING"), ("샷시 교체하려고 하는데요", "PERMIT"),
+                                     ("점심 뭐 먹죠", "OTHER")])
 def test_rule_router(q, route):
     assert routers.rule_classify({"question": q})["route"] == route
 
@@ -269,3 +272,14 @@ def test_urgent_reason_comes_first_even_with_other_flags(model):
     model(HandoffCheck=dict(hostile=True), SafetyCheck=dict(urgent=True, evidence="위협받음"))
     s = run("이웃이 위협해요 관리실은 뭐하는 거야")
     assert s["urgent"] and s["handoff_reasons"] == ["긴급: 위협받음"] and s["reply"] == prompts.EMERGENCY_REPLY
+
+
+def test_permit_draft_shows_the_procedure(model):
+    model(PermitDraft=dict(procedure="할 수 없음"))
+    s = run("실외기를 난간에 달고 싶어요", fixed("PERMIT", 0.95))
+    assert s["action"] == "HANDLE" and s["result"]["procedure"] == "할 수 없음"
+
+
+def test_every_choice_has_a_description():
+    assert [c["value"] for c in prompts.CHOICES] == llm.ROUTES
+    assert all(f"- {r}:" in prompts.ROUTE_GUIDE for r in llm.ROUTES)

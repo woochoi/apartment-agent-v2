@@ -11,6 +11,7 @@ from prompts import CHOICES, ROUTE_GUIDE
 
 # ---- 1. 규칙 ----
 RULES = [
+    (r"인테리어|리모델링|샷시|샤시|창틀|도배|장판|실외기|전단지|게시판에\s?붙|벽을?\s?(터|철거|뚫)", "PERMIT"),
     (r"고장|누수|물이?\s?(새|샌)|승강기|엘리베이터|온수|난방이|보일러|수도꼭지|변기|배관|기계실|조명|복도\s?등|수리", "FACILITY"),
     (r"관리비|고지서|연체|납부|청구|자동이체|장기수선|정산|요금이", "FEE"),
     (r"주차|차량|이중\s?주차|충전\s?구역|전기차|이삿짐|주차장", "PARKING"),
@@ -29,7 +30,7 @@ def rule_classify(state):
 class RouteDecision(BaseModel):
     """LLM이 채울 답의 형식."""
     reason: str = Field(description="입주민이 원하는 결과가 무엇인지 한 문장으로 쓴 근거")
-    route: Literal["FACILITY", "FEE", "NEIGHBOR", "PARKING", "OTHER"]
+    route: Literal["FACILITY", "FEE", "NEIGHBOR", "PARKING", "PERMIT", "OTHER"]
     confidence: float = Field(ge=0, le=1, description="확신도. 두 범주로 똑같이 읽히면 0.5 미만")
 
 

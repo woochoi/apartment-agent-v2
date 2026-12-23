@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / ".cache" / "llm"
 load_dotenv(ROOT / ".env")
 
-ROUTES = ["FACILITY", "FEE", "NEIGHBOR", "PARKING", "OTHER"]
+ROUTES = ["FACILITY", "FEE", "NEIGHBOR", "PARKING", "PERMIT", "OTHER"]
 CONF_THRESHOLD = 0.9   # 조정용에서 애매한 민원은 최고 0.82, 일반 민원은 최저 0.98이었다
 
 MODEL = os.getenv("APT_MODEL", "gpt-5.6-luna")                   # 긴급 확인, 분류, 넘기기 확인

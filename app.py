@@ -6,11 +6,15 @@ import llm
 import prompts
 import rulebook
 
-ROUTE_NAMES = {"FACILITY": "시설 고장", "FEE": "관리비", "NEIGHBOR": "생활 갈등", "PARKING": "주차", "OTHER": "범위 밖"}
-RESULT_TITLES = {"FACILITY": "수리 접수서 초안", "FEE": "관리비 안내", "NEIGHBOR": "해결 절차", "PARKING": "주차 안내"}
+ROUTE_NAMES = {"FACILITY": "시설 고장", "FEE": "관리비", "NEIGHBOR": "생활 갈등", "PARKING": "주차",
+               "PERMIT": "공사·동의 신청", "OTHER": "범위 밖"}
+RESULT_TITLES = {"FACILITY": "수리 접수서 초안", "FEE": "관리비 안내", "NEIGHBOR": "해결 절차", "PARKING": "주차 안내",
+                 "PERMIT": "신청서 초안"}
 FIELD_NAMES = {"location": "위치", "symptom": "증상", "since": "시작 시점", "ownership": "공용·전유 구분", "missing_info": "빠진 정보",
-               "items": "항목 설명", "checks": "확인할 내용", "steps": "할 일", "required_info": "필요한 정보"}
-EXAMPLES = ["계단 조명이 안 켜져요", "이번 달 관리비 항목이 궁금해요", "위층 발소리 때문에 힘들어요", "방문 차량은 어떻게 등록하나요?"]
+               "items": "항목 설명", "checks": "확인할 내용", "steps": "할 일", "required_info": "필요한 정보",
+               "work": "하려는 일", "schedule": "예정 일정", "procedure": "필요한 절차", "documents": "준비할 서류"}
+EXAMPLES = ["계단 조명이 안 켜져요", "이번 달 관리비 항목이 궁금해요", "위층 발소리 때문에 힘들어요", "방문 차량은 어떻게 등록하나요?",
+            "베란다 바닥을 새로 깔고 싶어요"]
 
 st.set_page_config(page_title="아파트 민원 도우미", page_icon="🏢")
 st.title("가온누리 아파트 민원 도우미")

@@ -6,7 +6,7 @@ from llm import ROOT
 
 PATH = ROOT / "data" / "rules.md"
 COMMON = "1"
-CHAPTER = {"FACILITY": "2", "FEE": "3", "NEIGHBOR": "4", "PARKING": "5"}
+CHAPTER = {"FACILITY": "2", "FEE": "3", "NEIGHBOR": "4", "PARKING": "5", "PERMIT": "7"}
 
 
 @lru_cache(maxsize=1)
