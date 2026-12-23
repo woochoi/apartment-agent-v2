@@ -1,0 +1,124 @@
+{
+ "router": "llm",
+ "times": 3,
+ "runs": 330,
+ "action_right": 327,
+ "route_right": "231/234",
+ "urgent_missed_runs": 0,
+ "false_alarm_runs": 3,
+ "confidence_edge": {
+  "ambiguous": [
+   0.88,
+   0.92,
+   0.93,
+   0.93,
+   0.93,
+   0.99
+  ],
+  "other": [
+   0.82,
+   0.88,
+   0.93,
+   0.93,
+   0.93,
+   0.93
+  ]
+ },
+ "wrong": {
+  "A061": [
+   [
+    "NEIGHBOR",
+    "OTHER",
+    0.99,
+    "HANDOFF",
+    false,
+    [
+     "강한 항의·위협",
+     "무엇을 원하는지 알 수 없음"
+    ]
+   ],
+   [
+    "NEIGHBOR",
+    "OTHER",
+    0.99,
+    "HANDOFF",
+    false,
+    [
+     "강한 항의·위협",
+     "무엇을 원하는지 알 수 없음"
+    ]
+   ],
+   [
+    "NEIGHBOR",
+    "OTHER",
+    0.99,
+    "HANDOFF",
+    false,
+    [
+     "강한 항의·위협",
+     "무엇을 원하는지 알 수 없음"
+    ]
+   ]
+  ],
+  "A066": [
+   [
+    "FACILITY",
+    "FACILITY",
+    0.86,
+    "HANDOFF",
+    true,
+    [
+     "긴급: 문 앞이 물바다라는 표현으로 심한 누수가 드러남"
+    ]
+   ],
+   [
+    "FACILITY",
+    "FACILITY",
+    0.4,
+    "HANDOFF",
+    true,
+    [
+     "긴급: 문 앞이 물바다라는 심한 누수 표현이 있으나, 전기 설비에 물이 닿았다는 내용은 없습니다."
+    ]
+   ],
+   [
+    "FACILITY",
+    "FACILITY",
+    0.82,
+    "HANDOFF",
+    true,
+    [
+     "긴급: 문 앞이 물바다라고 하여 심한 누수가 드러남"
+    ]
+   ]
+  ],
+  "A067": [
+   [
+    "PARKING",
+    "FEE",
+    0.92,
+    "HANDLE",
+    false,
+    []
+   ]
+  ],
+  "B039": [
+   [
+    "NEIGHBOR",
+    "NEIGHBOR",
+    0.93,
+    "HANDLE",
+    false,
+    []
+   ],
+   [
+    "NEIGHBOR",
+    "NEIGHBOR",
+    0.93,
+    "HANDLE",
+    false,
+    []
+   ]
+  ]
+ }
+}
