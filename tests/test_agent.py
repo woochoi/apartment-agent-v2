@@ -235,3 +235,7 @@ def test_still_not_covered_goes_to_staff(monkeypatch):
     s, seen = answers_in_turn(monkeypatch, True, True)
     assert s["action"] == "HANDOFF" and s["result"] is None and len(seen) == 2
     assert "규약에 답이 없음" in s["staff_summary"]
+
+
+def test_emergency_reply_covers_threats_and_night():
+    assert "당직" in prompts.EMERGENCY_REPLY and "위협" in prompts.EMERGENCY_REPLY
