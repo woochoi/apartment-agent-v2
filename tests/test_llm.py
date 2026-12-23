@@ -87,7 +87,9 @@ def test_missing_key_is_not_an_exception(monkeypatch):
     assert llm.parse("m", "s", "u", Answer) is None
 
 
-def test_client_gives_up_quickly():
+def test_client_gives_up_quickly(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "test")   # .env가 없는 새 설치에서도 돌아야 한다
     llm.client.cache_clear()
     c = llm.client()
+    llm.client.cache_clear()
     assert c.timeout <= 20 and c.max_retries <= 1
