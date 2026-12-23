@@ -24,7 +24,7 @@ def model(monkeypatch):
                 "SafetyCheck": dict(evidence="없음", urgent=False),
                 "RouteDecision": dict(reason="t", route="FACILITY", confidence=0.9),
                 "HandoffCheck": dict(evidence="없음", compensation=False, legal=False, repeated=False,
-                                     hostile=False, unclear=False),
+                                     hostile=False, unclear=False, two_readings=False),
                 "RepairTicket": dict(location="복도", symptom="등 꺼짐", since="모름", ownership="공용",
                                      missing_info=[], not_covered=False, reply="안내", evidence=["제2-1조"], other_request=None),
                 "FeeAnswer": dict(items=["난방비"], checks=["고지서"], not_covered=False, reply="안내", evidence=["제3-1조"], other_request=None),
@@ -96,7 +96,7 @@ def test_failed_safety_check_hands_off(model):
 
 # ---- 넘기기 ----
 @pytest.mark.parametrize("flags,route,conf,want", [
-    ({"compensation": True}, "FACILITY", 0.9, "HANDOFF"), ({"unclear": True}, "OTHER", 0.9, "HANDOFF"),
+    ({"compensation": True}, "FACILITY", 0.9, "HANDOFF"), ({"unclear": True}, "OTHER", 0.9, "HANDOFF"), ({"two_readings": True}, "FEE", 0.99, "HANDOFF"),
     ({}, "FEE", 0.49, "HANDOFF"), ({}, "OTHER", 0.9, "OUT_OF_SCOPE"), ({}, "FEE", 0.9, "HANDLE")])
 def test_gate_order(model, flags, route, conf, want):
     model(HandoffCheck=flags)
@@ -214,7 +214,7 @@ def answers_in_turn(monkeypatch, *not_covered):
 
     def fake(model, system, user, schema):
         if schema is not agent.FeeAnswer:
-            return agent.HandoffCheck(evidence="없음", compensation=False, legal=False, repeated=False, hostile=False, unclear=False) \
+            return agent.HandoffCheck(evidence="없음", compensation=False, legal=False, repeated=False, hostile=False, unclear=False, two_readings=False) \
                 if schema is agent.HandoffCheck else agent.SafetyCheck(evidence="없음", urgent=False)
         seen.append(user)
         return agent.FeeAnswer(items=[], checks=[], reply=f"답 {len(seen)}", evidence=["제3-4조"], other_request=None,
@@ -250,7 +250,7 @@ def test_three_checks_run_at_the_same_time(monkeypatch):
     import threading
     door = threading.Barrier(3, timeout=3)
     answers = {"SafetyCheck": dict(evidence="없음", urgent=False), "RouteDecision": dict(reason="t", route="OTHER", confidence=0.99),
-               "HandoffCheck": dict(evidence="없음", compensation=False, legal=False, repeated=False, hostile=False, unclear=False)}
+               "HandoffCheck": dict(evidence="없음", compensation=False, legal=False, repeated=False, hostile=False, unclear=False, two_readings=False)}
 
     def fake(model, system, user, schema):
         door.wait()

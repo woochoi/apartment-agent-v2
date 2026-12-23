@@ -70,10 +70,12 @@ class HandoffCheck(BaseModel):
     repeated: bool = Field(description="같은 일로 세 번 이상 민원을 냈다고 밝혔다")
     hostile: bool = Field(description="위협, 욕설, 심한 비난이 있다")
     unclear: bool = Field(description="무엇을 원하는지 알 수 없다")
+    two_readings: bool = Field(description="정보가 부족해 담당 업무가 둘 이상으로 똑같이 읽힌다")
 
 
 HANDOFF_LABELS = {"compensation": "보상 요구", "legal": "법적 조치·책임", "repeated": "세 번 이상 반복된 민원",
-                  "hostile": "강한 항의·위협", "unclear": "무엇을 원하는지 알 수 없음"}
+                  "hostile": "강한 항의·위협", "unclear": "무엇을 원하는지 알 수 없음",
+                  "two_readings": "담당 업무를 하나로 정할 수 없음"}
 
 
 def find_handoff_reasons(question):
