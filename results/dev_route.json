@@ -343,7 +343,7 @@
    }
   },
   "model_calls": 1,
-  "seconds": 2.03,
+  "seconds": 1.88,
   "confidence_by_kind": {
    "ambiguous": 0.52,
    "boundary": 0.98,
@@ -423,7 +423,7 @@
    }
   },
   "model_calls": 1,
-  "seconds": 0.3,
+  "seconds": 0.32,
   "confidence_by_kind": {
    "ambiguous": 0.49,
    "boundary": 0.84,
@@ -503,7 +503,7 @@
    }
   },
   "model_calls": 2,
-  "seconds": 1.81,
+  "seconds": 1.84,
   "confidence_by_kind": {
    "ambiguous": 0.72,
    "boundary": 0.8,
@@ -583,7 +583,7 @@
    }
   },
   "model_calls": 2,
-  "seconds": 1.85,
+  "seconds": 1.83,
   "confidence_by_kind": {
    "ambiguous": 0.49,
    "boundary": 0.84,
