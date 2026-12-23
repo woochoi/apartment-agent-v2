@@ -131,3 +131,10 @@ def test_time_ranges_are_not_struck_through(screen, monkeypatch):
     at = submit(screen[0]("permit"), "바닥을 새로 깔고 싶어요")
     texts = [e.value for e in [*at.success, *at.markdown] if "09:00" in e.value]
     assert len(texts) == 3 and all(t.count("\\~") == t.count("~") for t in texts)
+
+
+def test_negated_danger_words_do_not_flash_an_emergency(screen, monkeypatch):
+    seen = []
+    monkeypatch.setattr(agent, "certain_urgent", lambda q: seen.append(q))
+    at = submit(screen[0]("handle"), "콘센트가 안 돼요 스파크 튄 적도 없고요")
+    assert seen and prompts.EMERGENCY_REPLY not in shown(at)

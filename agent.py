@@ -52,13 +52,23 @@ def keyword_urgent(question):
     return next((name for name, p in URGENT_PATTERNS.items() if re.search(p, question)), None)
 
 
+NEGATED = r"[\s\S]{0,14}(없|않|아니|아닌)|\s?(가|이|는|은|도)?\s?안\s?(나|났|보)"
+
+
+def certain_urgent(question):
+    """부정하는 말이 뒤따르지 않는 긴급 표현이 있으면 그 이름. 모델에 묻지 않고 바로 알린다."""
+    return next((name for name, p in URGENT_PATTERNS.items() for m in re.finditer(p, question)
+                 if not re.match(NEGATED, question[m.end():])), None)
+
+
 def safety(state):
-    """규칙과 모델 중 하나라도 긴급이라고 하면 긴급이다."""
-    if hit := keyword_urgent(state["question"]):
+    """분명한 긴급 표현은 바로, 나머지는 모델이 정한다. "스파크 튄 적은 없고"처럼 부정한 표현은 모델이 실패하면 긴급으로 둔다."""
+    if hit := certain_urgent(state["question"]):
         return {"urgent": True, "urgent_reason": hit, "safety_failed": False}
+    hit = keyword_urgent(state["question"])
     d = llm.parse(llm.MODEL, prompts.SAFETY_GUIDE, f"민원: {state['question']}", SafetyCheck)
     if d is None:
-        return {"urgent": False, "urgent_reason": None, "safety_failed": True}
+        return {"urgent": bool(hit), "urgent_reason": hit, "safety_failed": not hit}
     return {"urgent": d.urgent, "urgent_reason": d.evidence if d.urgent else None, "safety_failed": False}
 
 
@@ -86,7 +96,7 @@ def find_handoff_reasons(question):
 
 
 def handoff_check(state):
-    if keyword_urgent(state["question"]):       # 긴급으로 정해졌으므로 부르지 않는다
+    if certain_urgent(state["question"]):       # 긴급으로 정해졌으므로 부르지 않는다
         return {"flags": []}
     return {"flags": find_handoff_reasons(state["question"])}
 

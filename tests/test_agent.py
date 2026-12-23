@@ -308,3 +308,24 @@ def test_saying_not_in_the_rules_is_checked_once_more(monkeypatch):
     monkeypatch.setattr(llm, "parse", lambda m, s, u, schema: base.model_copy(update={"reply": next(replies)})
                         if schema is agent.FeeAnswer else schema(**others[schema.__name__]))
     assert run("두 번째 차 요금이 이상해요", fixed("FEE", 0.95))["reply"] == "월 20,000원입니다."
+
+
+@pytest.mark.parametrize("q,certain", [
+    ("콘센트가 안 돼요 스파크 튄 적도 없고요", False), ("타는 냄새는 없는데 등이 깜빡여요", False), ("불이 났는데 소화기가 없어요", False),
+    ("불이 났어요", True), ("불이 났어요 빨리 와주세요 저는 집에 없어요", True), ("쓰러져 있는데 의식이 없어요", True),
+    ("가스 냄새는 안 나는데 엘리베이터에 사람이 갇혔어요", True)])
+def test_negated_danger_words_are_not_certain(q, certain):
+    assert agent.keyword_urgent(q)
+    assert bool(agent.certain_urgent(q)) == certain
+
+
+@pytest.mark.parametrize("answer,urgent", [(False, False), (True, True), (None, True)])
+def test_model_decides_negated_danger_and_failure_stays_urgent(monkeypatch, answer, urgent):
+    monkeypatch.setattr(llm, "parse", lambda *a: None if answer is None else agent.SafetyCheck(evidence="x", urgent=answer))
+    result = agent.safety({"question": "타는 냄새는 없는데 등이 깜빡여요"})
+    assert result["urgent"] is urgent and result["safety_failed"] is False
+
+
+def test_handoff_reasons_are_checked_when_danger_is_negated(monkeypatch):
+    monkeypatch.setattr(agent, "find_handoff_reasons", lambda q: ["보상 요구"])
+    assert agent.handoff_check({"question": "타는 냄새는 없는데 보상해 주세요"}) == {"flags": ["보상 요구"]}

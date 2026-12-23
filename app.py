@@ -89,7 +89,7 @@ if sent and not question.strip():
     st.info("민원 내용을 적어 주세요.")
 elif sent:
     first_notice = st.empty()
-    if agent.keyword_urgent(question):      # 분류를 기다리지 않고 먼저 알린다
+    if agent.certain_urgent(question):      # 분류를 기다리지 않고 먼저 알린다
         first_notice.error(f"**■ 긴급**\n\n{prompts.EMERGENCY_REPLY}")
     with st.spinner("민원을 확인하고 있습니다"):
         state = {"question": question.strip()}
