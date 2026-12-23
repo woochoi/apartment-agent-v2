@@ -42,3 +42,16 @@ def test_law_clauses_have_source():
 
 def test_declares_fictional():
     assert "가상" in "\n".join((rulebook.PATH).read_text(encoding="utf-8").splitlines()[:10])
+
+
+def test_works_chapter_and_new_law_clauses():
+    text = rulebook.PATH.read_text(encoding="utf-8")
+    assert "7" in rulebook.chapters()
+    assert "환경분쟁조정피해구제위원회" in rulebook.clause("제4-10조")
+    for source in ["시행령 제36조", "시행령 제38조", "시행령 제31조제8항", "제27조", "제28조", "국민건강증진법 제9조제5항",
+                   "제55조", "제18조의8", "시행령 제19조제3항", "시행규칙 제15조", "별표 3"]:
+        assert source in text, source
+
+
+def test_period_for_defect_claim_is_not_misleading():
+    assert "안에 사업주체에게 청구해야" in rulebook.clause("제2-9조")
