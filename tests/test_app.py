@@ -27,9 +27,10 @@ def screen(monkeypatch):
 
     def start(state="handle", key=True):
         class Graph:
-            def invoke(self, inputs):
+            def stream(self, inputs, stream_mode):
                 calls.append(inputs["question"])
-                return {**inputs, **STATES[state]}
+                yield {"verify": None}
+                yield {"last": STATES[state]}
         monkeypatch.setattr(agent, "build", lambda *a, **k: Graph())
         monkeypatch.setattr(llm, "has_key", lambda: key)
         return AppTest.from_file(str(llm.ROOT / "app.py")).run()
@@ -86,7 +87,7 @@ def test_emergency_notice_does_not_wait_for_the_model(screen, monkeypatch):
     at = screen[0]()
 
     class Stuck:
-        def invoke(self, inputs):
+        def stream(self, inputs, stream_mode):
             raise TimeoutError
     st.cache_resource.clear()
     monkeypatch.setattr(agent, "build", lambda *a, **k: Stuck())
@@ -102,3 +103,22 @@ def test_clause_times_are_not_struck_through(screen, monkeypatch):
 def test_shows_permit_draft(screen):
     text = shown(submit(screen[0]("permit"), "창틀을 바꾸려고요"))
     assert "범주 공사·동의 신청" in text and "관리사무소 동의" in text and "공사 신청서" in text and "실제로 접수되지 않" in text
+
+
+def test_model_found_emergency_does_not_wait_for_the_other_checks(screen, monkeypatch):
+    at = screen[0]()
+
+    class StuckAfterSafety:
+        def stream(self, inputs, stream_mode):
+            yield {"safety": {"urgent": True}}
+            raise TimeoutError
+    st.cache_resource.clear()
+    monkeypatch.setattr(agent, "build", lambda *a, **k: StuckAfterSafety())
+    assert prompts.EMERGENCY_REPLY in shown(submit(at, "계단이 뿌옇고 매캐해요"))
+
+
+def test_refused_work_is_not_shown_as_an_application(screen, monkeypatch):
+    refused = {**STATES["permit"], "result": {**STATES["permit"]["result"], "procedure": "할 수 없음"}}
+    monkeypatch.setitem(STATES, "permit", refused)
+    at = submit(screen[0]("permit"), "난간 밖에 달고 싶어요")
+    assert [h.value for h in at.subheader] == ["신청 전에 확인할 내용"]

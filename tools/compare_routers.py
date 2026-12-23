@@ -31,4 +31,4 @@ w=defaultdict(list)
 for r,l,d in zip(rows,L,D):
     if r.kind=='ambiguous' or (r.kind not in evaluate.NOT_ROUTED and (l['route']!=r.gold_route or d['route']!=r.gold_route)) or (r.gold_action=='HANDLE' and min(l['confidence'],d['confidence'])<.7): w[r.id,r.kind,r.gold_route].append((l['route'],round(l['confidence'],2),d['route'],round(d['confidence'],2)))
 for k,v in w.items(): print(*k,v)
-os.makedirs('results/repeats',exist_ok=True);json.dump(out,open('results/repeats/routers.json','w'),ensure_ascii=False,indent=1)
+evaluate.stop_if_calls_failed();os.makedirs('results/repeats',exist_ok=True);json.dump(out,open('results/repeats/routers.json','w'),ensure_ascii=False,indent=1)

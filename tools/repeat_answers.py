@@ -15,7 +15,7 @@ def one(r):
 rows=[r for r in df.itertuples() for _ in range(n)]
 with ThreadPoolExecutor(16) as p: res=list(p.map(one,rows))
 bad=[r for r in res if not r['ok']]
-os.makedirs('results/repeats',exist_ok=True)
+evaluate.stop_if_calls_failed();os.makedirs('results/repeats',exist_ok=True)
 json.dump(dict(times=n,runs=len(res),passed=len(res)-len(bad),failed=bad),open(f'results/repeats/{name}.json','w'),ensure_ascii=False,indent=1)
 print(len(res)-len(bad),'/',len(res))
 for b in bad: print(json.dumps(b,ensure_ascii=False)[:700])

@@ -21,6 +21,9 @@ ANSWER_MODEL = os.getenv("APT_ANSWER_MODEL", "gpt-5.6-terra")    # 범주별 처
 JUDGE_MODEL = os.getenv("APT_JUDGE_MODEL", "gpt-5.6-terra")      # 처리 결과 채점
 
 
+failures = []       # API 오류의 이름. 평가할 때 호출이 실패한 점수를 저장하지 않으려고 센다
+
+
 def has_key():
     return bool(os.getenv("OPENAI_API_KEY"))
 
@@ -60,7 +63,10 @@ def parse(model, system, user, schema):
     try:
         value = _cached(["parse", model, system, user, schema.model_json_schema()], call)
         return schema.model_validate(value) if value is not None else None
-    except (openai.OpenAIError, ValueError):
+    except openai.OpenAIError as e:
+        failures.append(type(e).__name__)
+        return None
+    except ValueError:
         return None
 
 
@@ -77,5 +83,6 @@ def decide(model, instructions, question, choices):
     try:
         value = _cached(["decide", model, instructions, question, choices], call)
         return tuple(value) if value is not None else None
-    except openai.OpenAIError:
+    except openai.OpenAIError as e:
+        failures.append(type(e).__name__)
         return None

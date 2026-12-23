@@ -73,3 +73,26 @@ def test_safety_repeat_counts_runs(monkeypatch):
 def test_threshold_is_dev_only():
     with pytest.raises(SystemExit):
         evaluate.guard("threshold", "holdout")
+
+
+@pytest.mark.parametrize("split", ["dev", "holdout"])
+def test_scores_with_api_errors_are_not_saved(monkeypatch, tmp_path, split):
+    """호출이 실패한 점수가 저장되면 holdout은 다시 채점할 수 없다."""
+    monkeypatch.setattr(evaluate, "RESULTS", tmp_path)
+    monkeypatch.setattr(llm, "has_key", lambda: True)
+    monkeypatch.setattr("sys.argv", ["evaluate.py", "gate", "--split", split])
+
+    def broken(*args):
+        llm.failures.append("RateLimitError")
+        return {"llm": {"n": 1}}
+    monkeypatch.setitem(evaluate.COMMANDS, "gate", broken)
+    with pytest.raises(SystemExit, match="저장하지 않"):
+        evaluate.main()
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_holdout_records_which_version_was_scored(monkeypatch, tmp_path):
+    monkeypatch.setattr(evaluate, "RESULTS", tmp_path)
+    evaluate.save("route", "holdout", {"n": 1})
+    version = json.loads((tmp_path / "holdout_version.json").read_text())["route"]
+    assert version["models"]["classify"] == llm.MODEL and len(version["commit"]) >= 7 and version["threshold"] == llm.CONF_THRESHOLD

@@ -283,3 +283,28 @@ def test_permit_draft_shows_the_procedure(model):
 def test_every_choice_has_a_description():
     assert [c["value"] for c in prompts.CHOICES] == llm.ROUTES
     assert all(f"- {r}:" in prompts.ROUTE_GUIDE for r in llm.ROUTES)
+
+
+@pytest.mark.parametrize("q", [
+    "복도에 자전거가 쓰러져 있어요", "칼을 재활용장에 버려도 되나요", "가스 누출 점검은 언제 해요", "가스 새 밸브로 교체하고 싶어요",
+    "화장실 타일이 떨어져서 다시 붙이고 싶어요", "물이 콸콸 나오게 해주세요", "센서등 불이 나왔다 안 나왔다 해요", "복도 불이 붙었다 꺼졌다 해요"])
+def test_more_everyday_words_are_not_urgent(q):
+    assert agent.keyword_urgent(q) is None
+
+
+@pytest.mark.parametrize("q", [
+    "할머니가 쓰러져 계세요", "자전거 타던 아이가 다쳐서 피를 흘려요", "어떤 사람이 칼을 들고 있어요", "칼을 휘둘러요", "가스가 새고 있어요", "가스 누출된 것 같아요",
+    "외벽 타일이 떨어져요", "불이 붙었어요", "커튼에 불이 붙었다고요", "천장에서 물이 콸콸 나와요", "불이 나고 있어요"])
+def test_real_emergencies_still_match(q):
+    assert agent.keyword_urgent(q)
+
+
+def test_saying_not_in_the_rules_is_checked_once_more(monkeypatch):
+    """not_covered는 false인데 답에는 규약에 없다고 쓰는 경우."""
+    replies = iter(["정확한 금액은 규약에 정해져 있지 않습니다.", "월 20,000원입니다."])
+    base = agent.FeeAnswer(items=[], checks=[], reply="", evidence=["제3-4조"], other_request=None, not_covered=False)
+    others = {"SafetyCheck": dict(evidence="없음", urgent=False),
+              "HandoffCheck": dict(evidence="없음", compensation=False, legal=False, repeated=False, hostile=False, unclear=False, two_readings=False)}
+    monkeypatch.setattr(llm, "parse", lambda m, s, u, schema: base.model_copy(update={"reply": next(replies)})
+                        if schema is agent.FeeAnswer else schema(**others[schema.__name__]))
+    assert run("두 번째 차 요금이 이상해요", fixed("FEE", 0.95))["reply"] == "월 20,000원입니다."

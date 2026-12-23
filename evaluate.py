@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -93,8 +94,25 @@ def guard(command, split):
         raise SystemExit(f"holdout의 {command} 채점은 이미 했습니다. 한 번만 채점합니다.")
 
 
+def stop_if_calls_failed():
+    """성공한 답은 저장돼 있으므로 다시 실행하면 실패한 호출만 새로 부른다."""
+    if llm.failures:
+        raise SystemExit(f"모델 호출이 {len(llm.failures)}번 실패해 결과를 저장하지 않았습니다: {', '.join(sorted(set(llm.failures)))}")
+
+
+def record_version(command):
+    path = RESULTS / "holdout_version.json"
+    versions = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    commit = subprocess.run(["git", "describe", "--always", "--dirty"], cwd=llm.ROOT, capture_output=True, text=True).stdout.strip()
+    versions[command] = {"commit": commit or "모름", "threshold": llm.CONF_THRESHOLD,
+                         "models": {"classify": llm.MODEL, "answer": llm.ANSWER_MODEL, "judge": llm.JUDGE_MODEL}}
+    path.write_text(json.dumps(versions, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def save(command, split, data):
     RESULTS.mkdir(exist_ok=True)
+    if split == "holdout":
+        record_version(command)
     text = json.dumps(data, ensure_ascii=False, indent=1)
     (RESULTS / f"{split}_{command}.json").write_text(text, encoding="utf-8")
 
@@ -218,20 +236,24 @@ def main():
     ap.add_argument("--router", nargs="+", default=["llm"], choices=list(ROUTERS))
     args = ap.parse_args()
 
+    llm.failures.clear()
     if not llm.has_key():
         raise SystemExit("OPENAI_API_KEY가 없습니다. .env에 키를 넣어 주세요.")
     if args.command == "safety-repeat":
         data = safety_repeat(load("dev"))
+        stop_if_calls_failed()
         save("safety_repeat", "dev", data)
         return print(json.dumps(data, ensure_ascii=False, indent=1))
     os.environ["APT_CACHE"] = "1"
     if args.command == "judge-check":
         data = run_judge_check()
+        stop_if_calls_failed()
         save("judge_check", "dev", data)
         return print(json.dumps(data, ensure_ascii=False, indent=1))
 
     guard(args.command, args.split)
     data = COMMANDS[args.command](args.split, args.router)
+    stop_if_calls_failed()
     save(args.command, args.split, data)
     if args.command == "threshold":
         for name, table in data.items():

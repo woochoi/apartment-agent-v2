@@ -93,3 +93,14 @@ def test_client_gives_up_quickly(monkeypatch):
     c = llm.client()
     llm.client.cache_clear()
     assert c.timeout <= 20 and c.max_retries <= 1
+
+
+def test_api_errors_are_counted(use):
+    llm.failures.clear()
+    use(error=openai.OpenAIError("down"))
+    llm.parse("m", "s", "u", Answer)
+    llm.decide("m", "i", "q", CHOICES)
+    assert len(llm.failures) == 2
+    use(parsed=None)
+    llm.parse("m", "s", "u", Answer)        # 거절은 모델의 답이므로 세지 않는다
+    assert len(llm.failures) == 2

@@ -14,7 +14,7 @@ for r,s in zip(rows,S):
     if not a or (routed and not ok) or u!=s['urgent']: bad[r.id].append([r.gold_route,s['route'],round(s['confidence'],2),s['action'],s['urgent'],s['handoff_reasons']])
 conf={k:sorted(round(s['confidence'],2) for r,s in zip(rows,S) if (r.kind=='ambiguous')==(k=='ambiguous') and r.gold_action!='OUT_OF_SCOPE')[-6 if k=='ambiguous' else 0:][:6] for k in('ambiguous','other')}
 out=dict(router=router,times=n,runs=len(rows),action_right=act,route_right=f'{rt}/{rn}',urgent_missed_runs=um,false_alarm_runs=uf,confidence_edge=conf,wrong=bad)
-os.makedirs('results/repeats',exist_ok=True);json.dump(out,open(f'results/repeats/{name}.json','w'),ensure_ascii=False,indent=1)
+evaluate.stop_if_calls_failed();os.makedirs('results/repeats',exist_ok=True);json.dump(out,open(f'results/repeats/{name}.json','w'),ensure_ascii=False,indent=1)
 q=df.set_index('id').question
 print({k:v for k,v in out.items() if k!='wrong'})
 for i,v in bad.items(): print(i,q[i][:45],len(v),v[0])

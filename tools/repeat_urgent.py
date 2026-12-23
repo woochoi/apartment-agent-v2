@@ -13,3 +13,4 @@ Q=dict(q);c=defaultdict(Counter)
 for i,r in R:c[i]['실패' if r is None else r[0]]+=1
 for i in c:print(i,Q[i],dict(c[i]))
 print([(i,r[1]) for i,r in R if r and not r[0]][:8])
+import json;evaluate.stop_if_calls_failed();json.dump({'times':n,'runs':len(R),'missed':sum(not r[0] for _,r in R if r),'by_id':{i:dict((str(k),v) for k,v in x.items()) for i,x in c.items()}},open('results/repeats/urgent.json','w'),ensure_ascii=False,indent=1)

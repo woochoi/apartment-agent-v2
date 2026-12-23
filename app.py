@@ -45,7 +45,8 @@ def show_status(s):
 
 
 def show_result(s):
-    st.subheader(RESULT_TITLES[s["route"]])
+    refused = s["result"].get("procedure") == "할 수 없음"
+    st.subheader("신청 전에 확인할 내용" if refused else RESULT_TITLES[s["route"]])
     for key, value in s["result"].items():
         if key == "notice_draft" or not value:
             continue
@@ -85,7 +86,12 @@ elif sent:
     if agent.keyword_urgent(question):      # 분류를 기다리지 않고 먼저 알린다
         first_notice.error(f"**■ 긴급**\n\n{prompts.EMERGENCY_REPLY}")
     with st.spinner("민원을 확인하고 있습니다"):
-        state = graph().invoke({"question": question.strip()})
+        state = {"question": question.strip()}
+        for update in graph().stream(state, stream_mode="updates"):
+            for part in update.values():
+                state = {**state, **(part or {})}
+            if state.get("urgent"):         # 모델이 알아본 긴급도 다른 확인을 기다리지 않고 알린다
+                first_notice.error(f"**■ 긴급**\n\n{prompts.EMERGENCY_REPLY}")
     first_notice.empty()
     show_status(state)
     if state["result"]:

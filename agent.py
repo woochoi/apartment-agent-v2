@@ -31,14 +31,14 @@ class State(TypedDict, total=False):
 
 # ---- 1. 긴급 확인 ----
 URGENT_PATTERNS = {     # "불이 나갔어요"(전등), "가스 새로 신청" 같은 일상 표현은 걸리지 않게 한다
-    "가스 냄새·누출": r"(가스|까스)\s?(가\s?)?(냄새|누출|새(?!로)|샌)",
-    "화재·연기": r"불이\s?(났|나(?!가|갔|간)|붙)|(?<![가-힣])불\s?(났|나요)|불길|화재가"
+    "가스 냄새·누출": r"(가스|까스)\s?(가\s?)?(냄새|누출(?!\s?(점검|검사|경보기))|새(?!로|\s)|샌)",
+    "화재·연기": r"불이\s?(났|나(?!가|갔|간|왔|오)|붙(?!었다\s?(꺼|안)))|(?<![가-힣])불\s?(났|나요)|불길|화재가"
               r"|^(?![\s\S]*담배)[\s\S]*연기(가)?\s?(나|올라|자욱)|타는\s?냄새|탄내",
     "승강기 갇힘": r"(승강기|엘리베이터|엘베)[\s\S]{0,20}갇|^(?![\s\S]*(이중\s?주차|차(가|를|량)?\s[\s\S]{0,15}갇))[\s\S]*갇(혔|혀|힌|힘)",
     "감전·전기 불꽃": r"감전|불꽃(?!놀이)|스파크(가|도)?\s?(튀|튄|나|일)",
-    "심한 누수": r"물이\s?.{0,8}(쏟아|콸콸(?!.{0,6}(안|못|않)))",
-    "낙하 위험": r"(외벽|타일|간판|유리|구조물|난간).{0,12}(떨어지|떨어질|떨어져|무너)|(외벽|간판|구조물).{0,12}떨어졌",
-    "다친 사람·폭행": r"쓰러(져|지|졌)|의식이\s?없|피를\s?흘|폭행|칼을",
+    "심한 누수": r"물이\s?.{0,8}(쏟아|콸콸(?!.{0,6}(안|못|않|나오게)))",
+    "낙하 위험": r"(외벽|간판|유리|구조물|난간).{0,12}(떨어지|떨어질|떨어져|무너)|^(?![\s\S]*(욕실|화장실|주방|부엌))[\s\S]*타일.{0,12}(떨어지|떨어질|떨어져)|(외벽|간판|구조물).{0,12}떨어졌",
+    "다친 사람·폭행": r"^(?![\s\S]*(자전거|킥보드|오토바이|화분|나무|표지판)[^.,\n]{0,6}쓰러)[\s\S]*쓰러(져|지|졌)|의식이\s?없|피를\s?흘|폭행|칼을\s?(들|휘두|휘둘)",
 }
 
 
@@ -180,13 +180,16 @@ SCHEMAS = {"FACILITY": RepairTicket, "FEE": FeeAnswer, "NEIGHBOR": NeighborGuide
            "PERMIT": PermitDraft}
 
 
+SAYS_MISSING = r"규약에[^.]{0,25}(없|않)"
+
+
 def make_handler(route):
     """그 범주의 프롬프트, 규약, 결과 형식만 쓰는 노드를 만든다."""
     def handle(state):
         system = f"{prompts.HANDLER_GUIDES[route]}\n[규약]\n{rulebook.context(route)}"
         user = f"민원: {state['question']}"
         d = llm.parse(llm.ANSWER_MODEL, system, user, SCHEMAS[route])
-        if d and d.not_covered:     # 있는 조항을 놓치고 "없다"고 답할 때가 있어 한 번만 더 확인한다
+        if d and (d.not_covered or re.search(SAYS_MISSING, d.reply)):   # 있는 조항을 놓치고 "없다"고 답할 때가 있다
             d = llm.parse(llm.ANSWER_MODEL, system, f"{user}\n\n{prompts.RECHECK}", SCHEMAS[route])
         if d is None or d.not_covered:
             return {"result": None, "evidence": [], "handoff_reasons": ["규약에 답이 없음" if d else "결과를 만들지 못함"]}
