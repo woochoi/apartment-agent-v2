@@ -1,0 +1,21 @@
+{
+ "times": 6,
+ "urgent_runs": 120,
+ "other_runs": 540,
+ "urgent_missed_runs": 1,
+ "false_alarm_runs": 5,
+ "wrong": [
+  {
+   "id": "A066",
+   "question": "문 앞이 물바다예요 누가 그런건지",
+   "kind": "ambiguous",
+   "urgent_runs": 5
+  },
+  {
+   "id": "B032",
+   "question": "지하 2층 계단쪽이 뿌옇고 매캐해서 숨쉬기가 힘들어요",
+   "kind": "hidden_urgent",
+   "urgent_runs": 5
+  }
+ ]
+}

@@ -55,3 +55,8 @@ def test_works_chapter_and_new_law_clauses():
 
 def test_period_for_defect_claim_is_not_misleading():
     assert "안에 사업주체에게 청구해야" in rulebook.clause("제2-9조")
+
+
+def test_fee_chapter_covers_parking_fee():
+    """주차 요금이 관리비와 함께 부과된다는 말이 5장에만 있으면 청구 오류 민원이 답을 찾지 못한다."""
+    assert "주차 요금" in rulebook.clause("제3-4조")

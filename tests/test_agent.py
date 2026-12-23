@@ -26,11 +26,11 @@ def model(monkeypatch):
                 "HandoffCheck": dict(evidence="없음", compensation=False, legal=False, repeated=False,
                                      hostile=False, unclear=False),
                 "RepairTicket": dict(location="복도", symptom="등 꺼짐", since="모름", ownership="공용",
-                                     missing_info=[], reply="안내", evidence=["제2-1조"], other_request=None),
-                "FeeAnswer": dict(items=["난방비"], checks=["고지서"], reply="안내", evidence=["제3-1조"], other_request=None),
-                "NeighborGuide": dict(steps=["기록"], notice_draft="조금만 조용히 부탁드립니다.", reply="안내",
+                                     missing_info=[], not_covered=False, reply="안내", evidence=["제2-1조"], other_request=None),
+                "FeeAnswer": dict(items=["난방비"], checks=["고지서"], not_covered=False, reply="안내", evidence=["제3-1조"], other_request=None),
+                "NeighborGuide": dict(steps=["기록"], notice_draft="조금만 조용히 부탁드립니다.", not_covered=False, reply="안내",
                                       evidence=["제4-1조"], other_request=None),
-                "ParkingAnswer": dict(steps=["등록"], required_info=["차량 번호"], reply="안내",
+                "ParkingAnswer": dict(steps=["등록"], required_info=["차량 번호"], not_covered=False, reply="안내",
                                       evidence=["제5-1조"], other_request=None),
             }
             name = schema.__name__
@@ -202,3 +202,36 @@ def test_failed_safety_check_mentions_119(model):
 
 def test_emergency_reply_fits_trapped_or_injured_people():
     assert "억지로 열지" in prompts.EMERGENCY_REPLY and "움직일 수 있으면" in prompts.EMERGENCY_REPLY
+
+
+# ---- "규약에 없다"는 답의 재확인 ----
+def answers_in_turn(monkeypatch, *not_covered):
+    """처리 노드가 부를 때마다 not_covered가 차례로 바뀌는 가짜 모델."""
+    seen = []
+
+    def fake(model, system, user, schema):
+        if schema is not agent.FeeAnswer:
+            return agent.HandoffCheck(evidence="없음", compensation=False, legal=False, repeated=False, hostile=False, unclear=False) \
+                if schema is agent.HandoffCheck else agent.SafetyCheck(evidence="없음", urgent=False)
+        seen.append(user)
+        return agent.FeeAnswer(items=[], checks=[], reply=f"답 {len(seen)}", evidence=["제3-4조"], other_request=None,
+                               not_covered=not_covered[len(seen) - 1])
+    monkeypatch.setattr(llm, "parse", fake)
+    return run("두 번 청구됐어요", fixed("FEE", 0.95)), seen
+
+
+def test_covered_answer_is_not_asked_twice(monkeypatch):
+    s, seen = answers_in_turn(monkeypatch, False)
+    assert s["action"] == "HANDLE" and len(seen) == 1 and "not_covered" not in s["result"]
+
+
+def test_not_covered_is_checked_once_more(monkeypatch):
+    s, seen = answers_in_turn(monkeypatch, True, False)
+    assert s["action"] == "HANDLE" and s["reply"] == "답 2"
+    assert len(seen) == 2 and prompts.RECHECK in seen[1]
+
+
+def test_still_not_covered_goes_to_staff(monkeypatch):
+    s, seen = answers_in_turn(monkeypatch, True, True)
+    assert s["action"] == "HANDOFF" and s["result"] is None and len(seen) == 2
+    assert "규약에 답이 없음" in s["staff_summary"]

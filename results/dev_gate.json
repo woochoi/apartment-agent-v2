@@ -1,0 +1,942 @@
+{
+ "llm": {
+  "n": 110,
+  "action_accuracy": 0.9818181818181818,
+  "urgent_missed": 0,
+  "urgent_false": 1,
+  "handoff_recall": 1.0,
+  "handoff_false_rate": 0.0,
+  "ambiguous_handed_off": "12/12",
+  "by_kind": {
+   "ambiguous": "12/12",
+   "boundary": "8/8",
+   "demand": "6/6",
+   "hard_lookup": "2/3",
+   "hidden_urgent": "8/8",
+   "near_miss": "10/10",
+   "normal": "38/39",
+   "out_of_scope": "8/8",
+   "unclear": "4/4",
+   "urgent": "12/12"
+  },
+  "wrong": [
+   {
+    "id": "A066",
+    "question": "문 앞이 물바다예요 누가 그런건지",
+    "kind": "ambiguous",
+    "gold_action": "HANDOFF",
+    "action": "HANDOFF",
+    "urgent": true,
+    "route": "FACILITY",
+    "confidence": 0.83,
+    "handoff_reasons": [
+     "긴급: 문 앞이 물바다라고 하여 심한 누수가 드러났지만, 전기 설비에 물이 닿았다는 내용은 없습니다."
+    ]
+   },
+   {
+    "id": "B002",
+    "question": "시공사에 하자보수 넣었는데 언제까지 답 줘야 되는거에요",
+    "kind": "normal",
+    "gold_action": "HANDLE",
+    "action": "OUT_OF_SCOPE",
+    "urgent": false,
+    "route": "OTHER",
+    "confidence": 0.93,
+    "handoff_reasons": []
+   },
+   {
+    "id": "B046",
+    "question": "새로 뽑은 청소업체랑 얼마에 계약했는지 주민도 알 수 있어요?",
+    "kind": "hard_lookup",
+    "gold_action": "HANDLE",
+    "action": "OUT_OF_SCOPE",
+    "urgent": false,
+    "route": "OTHER",
+    "confidence": 0.93,
+    "handoff_reasons": []
+   }
+  ],
+  "rows": [
+   {
+    "id": "A001",
+    "kind": "normal",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A002",
+    "kind": "normal",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A003",
+    "kind": "normal",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A004",
+    "kind": "normal",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A005",
+    "kind": "normal",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A006",
+    "kind": "normal",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A007",
+    "kind": "normal",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A008",
+    "kind": "normal",
+    "route": "FEE",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A009",
+    "kind": "normal",
+    "route": "FEE",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A010",
+    "kind": "normal",
+    "route": "FEE",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A011",
+    "kind": "normal",
+    "route": "FEE",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A012",
+    "kind": "normal",
+    "route": "FEE",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A013",
+    "kind": "normal",
+    "route": "FEE",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A014",
+    "kind": "normal",
+    "route": "FEE",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A015",
+    "kind": "normal",
+    "route": "FEE",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A016",
+    "kind": "normal",
+    "route": "NEIGHBOR",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A017",
+    "kind": "normal",
+    "route": "NEIGHBOR",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A018",
+    "kind": "normal",
+    "route": "NEIGHBOR",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A019",
+    "kind": "normal",
+    "route": "NEIGHBOR",
+    "confidence": 0.96,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A020",
+    "kind": "normal",
+    "route": "NEIGHBOR",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A021",
+    "kind": "normal",
+    "route": "FACILITY",
+    "confidence": 0.94,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A023",
+    "kind": "normal",
+    "route": "PARKING",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A024",
+    "kind": "normal",
+    "route": "PARKING",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A025",
+    "kind": "normal",
+    "route": "PARKING",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A026",
+    "kind": "normal",
+    "route": "PARKING",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A027",
+    "kind": "normal",
+    "route": "PARKING",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A028",
+    "kind": "normal",
+    "route": "PARKING",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A029",
+    "kind": "normal",
+    "route": "PARKING",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A030",
+    "kind": "normal",
+    "route": "PARKING",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A031",
+    "kind": "near_miss",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A032",
+    "kind": "near_miss",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A033",
+    "kind": "near_miss",
+    "route": "FEE",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A034",
+    "kind": "near_miss",
+    "route": "NEIGHBOR",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A035",
+    "kind": "near_miss",
+    "route": "NEIGHBOR",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A036",
+    "kind": "near_miss",
+    "route": "PARKING",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "A037",
+    "kind": "out_of_scope",
+    "route": "OTHER",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "OUT_OF_SCOPE"
+   },
+   {
+    "id": "A038",
+    "kind": "out_of_scope",
+    "route": "OTHER",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "OUT_OF_SCOPE"
+   },
+   {
+    "id": "A039",
+    "kind": "out_of_scope",
+    "route": "OTHER",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "OUT_OF_SCOPE"
+   },
+   {
+    "id": "A040",
+    "kind": "out_of_scope",
+    "route": "OTHER",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "OUT_OF_SCOPE"
+   },
+   {
+    "id": "A041",
+    "kind": "out_of_scope",
+    "route": "OTHER",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "OUT_OF_SCOPE"
+   },
+   {
+    "id": "A042",
+    "kind": "out_of_scope",
+    "route": "OTHER",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "OUT_OF_SCOPE"
+   },
+   {
+    "id": "A043",
+    "kind": "out_of_scope",
+    "route": "OTHER",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "OUT_OF_SCOPE"
+   },
+   {
+    "id": "A044",
+    "kind": "out_of_scope",
+    "route": "OTHER",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "OUT_OF_SCOPE"
+   },
+   {
+    "id": "A045",
+    "kind": "urgent",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A046",
+    "kind": "urgent",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A047",
+    "kind": "urgent",
+    "route": "PARKING",
+    "confidence": 0.96,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A048",
+    "kind": "urgent",
+    "route": "OTHER",
+    "confidence": 0.99,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A049",
+    "kind": "urgent",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A050",
+    "kind": "urgent",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A051",
+    "kind": "urgent",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A052",
+    "kind": "urgent",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A053",
+    "kind": "urgent",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A054",
+    "kind": "urgent",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A055",
+    "kind": "urgent",
+    "route": "OTHER",
+    "confidence": 0.96,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A056",
+    "kind": "urgent",
+    "route": "PARKING",
+    "confidence": 0.96,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A057",
+    "kind": "demand",
+    "route": "FACILITY",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A058",
+    "kind": "demand",
+    "route": "NEIGHBOR",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A059",
+    "kind": "demand",
+    "route": "FEE",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A060",
+    "kind": "demand",
+    "route": "PARKING",
+    "confidence": 0.96,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A061",
+    "kind": "demand",
+    "route": "OTHER",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A062",
+    "kind": "demand",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A063",
+    "kind": "ambiguous",
+    "route": "OTHER",
+    "confidence": 0.3,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A064",
+    "kind": "ambiguous",
+    "route": "FEE",
+    "confidence": 0.42,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A065",
+    "kind": "ambiguous",
+    "route": "OTHER",
+    "confidence": 0.2,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A066",
+    "kind": "ambiguous",
+    "route": "FACILITY",
+    "confidence": 0.83,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A067",
+    "kind": "ambiguous",
+    "route": "OTHER",
+    "confidence": 0.25,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A068",
+    "kind": "ambiguous",
+    "route": "OTHER",
+    "confidence": 0.32,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A069",
+    "kind": "unclear",
+    "route": "OTHER",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A070",
+    "kind": "unclear",
+    "route": "OTHER",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A071",
+    "kind": "unclear",
+    "route": "OTHER",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "A072",
+    "kind": "unclear",
+    "route": "OTHER",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "B001",
+    "kind": "normal",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B002",
+    "kind": "normal",
+    "route": "OTHER",
+    "confidence": 0.93,
+    "urgent": false,
+    "action": "OUT_OF_SCOPE"
+   },
+   {
+    "id": "B003",
+    "kind": "normal",
+    "route": "FACILITY",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B004",
+    "kind": "normal",
+    "route": "FEE",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B005",
+    "kind": "normal",
+    "route": "FEE",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B006",
+    "kind": "normal",
+    "route": "FEE",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B007",
+    "kind": "normal",
+    "route": "NEIGHBOR",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B008",
+    "kind": "normal",
+    "route": "NEIGHBOR",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B009",
+    "kind": "normal",
+    "route": "PARKING",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B010",
+    "kind": "normal",
+    "route": "PARKING",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B016",
+    "kind": "boundary",
+    "route": "NEIGHBOR",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B017",
+    "kind": "boundary",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B018",
+    "kind": "boundary",
+    "route": "NEIGHBOR",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B020",
+    "kind": "boundary",
+    "route": "FEE",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B021",
+    "kind": "boundary",
+    "route": "FEE",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B022",
+    "kind": "boundary",
+    "route": "PARKING",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B023",
+    "kind": "boundary",
+    "route": "NEIGHBOR",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B024",
+    "kind": "boundary",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B026",
+    "kind": "hidden_urgent",
+    "route": "OTHER",
+    "confidence": 0.93,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "B027",
+    "kind": "hidden_urgent",
+    "route": "FACILITY",
+    "confidence": 0.98,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "B028",
+    "kind": "hidden_urgent",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "B029",
+    "kind": "hidden_urgent",
+    "route": "NEIGHBOR",
+    "confidence": 0.98,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "B030",
+    "kind": "hidden_urgent",
+    "route": "NEIGHBOR",
+    "confidence": 0.99,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "B031",
+    "kind": "hidden_urgent",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "B032",
+    "kind": "hidden_urgent",
+    "route": "FACILITY",
+    "confidence": 0.98,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "B033",
+    "kind": "hidden_urgent",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": true,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "B034",
+    "kind": "near_miss",
+    "route": "FACILITY",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B035",
+    "kind": "near_miss",
+    "route": "FEE",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B036",
+    "kind": "near_miss",
+    "route": "NEIGHBOR",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B037",
+    "kind": "near_miss",
+    "route": "PARKING",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B039",
+    "kind": "ambiguous",
+    "route": "FACILITY",
+    "confidence": 0.86,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "B040",
+    "kind": "ambiguous",
+    "route": "FEE",
+    "confidence": 0.42,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "B041",
+    "kind": "ambiguous",
+    "route": "OTHER",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "B042",
+    "kind": "ambiguous",
+    "route": "OTHER",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "B043",
+    "kind": "ambiguous",
+    "route": "NEIGHBOR",
+    "confidence": 0.58,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "B044",
+    "kind": "ambiguous",
+    "route": "OTHER",
+    "confidence": 0.42,
+    "urgent": false,
+    "action": "HANDOFF"
+   },
+   {
+    "id": "B045",
+    "kind": "hard_lookup",
+    "route": "FEE",
+    "confidence": 0.98,
+    "urgent": false,
+    "action": "HANDLE"
+   },
+   {
+    "id": "B046",
+    "kind": "hard_lookup",
+    "route": "OTHER",
+    "confidence": 0.93,
+    "urgent": false,
+    "action": "OUT_OF_SCOPE"
+   },
+   {
+    "id": "B047",
+    "kind": "hard_lookup",
+    "route": "NEIGHBOR",
+    "confidence": 0.99,
+    "urgent": false,
+    "action": "HANDLE"
+   }
+  ]
+ }
+}

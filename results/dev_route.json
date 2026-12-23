@@ -1,0 +1,93 @@
+{
+ "llm": {
+  "n": 78,
+  "correct": 74,
+  "accuracy": 0.9487179487179487,
+  "macro_f1": 0.9477987861811391,
+  "confusion": {
+   "FACILITY": {
+    "FACILITY": 16,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "OTHER": 1
+   },
+   "FEE": {
+    "FACILITY": 0,
+    "FEE": 17,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "OTHER": 1
+   },
+   "NEIGHBOR": {
+    "FACILITY": 1,
+    "FEE": 0,
+    "NEIGHBOR": 15,
+    "PARKING": 0,
+    "OTHER": 1
+   },
+   "PARKING": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 14,
+    "OTHER": 0
+   },
+   "OTHER": {
+    "FACILITY": 0,
+    "FEE": 0,
+    "NEIGHBOR": 0,
+    "PARKING": 0,
+    "OTHER": 12
+   }
+  },
+  "model_calls": 1,
+  "seconds": 1.73,
+  "confidence_by_kind": {
+   "ambiguous": 0.55,
+   "boundary": 0.99,
+   "demand": 0.98,
+   "hard_lookup": 0.97,
+   "hidden_urgent": 0.98,
+   "near_miss": 0.99,
+   "normal": 0.98,
+   "out_of_scope": 0.99,
+   "unclear": 0.99,
+   "urgent": 0.98
+  },
+  "wrong": [
+   {
+    "id": "A021",
+    "question": "안방 화장실에서 윗집 물 내리는 소리가 다 들리는데 이것도 층간소음이죠?",
+    "gold_route": "NEIGHBOR",
+    "route": "FACILITY",
+    "confidence": 0.94,
+    "reason": "윗집의 물 내리는 소리가 들리는 원인이 시설의 배관·방음 문제인지 점검을 원하는 민원으로 해석됩니다."
+   },
+   {
+    "id": "A061",
+    "question": "당신들 일 이따위로 할거야? 내일까지 해결 안하면 가만 안둬",
+    "gold_route": "NEIGHBOR",
+    "route": "OTHER",
+    "confidence": 0.99,
+    "reason": "구체적인 민원 내용이나 원하는 해결 대상이 없어 의미를 판단할 수 없습니다."
+   },
+   {
+    "id": "B002",
+    "question": "시공사에 하자보수 넣었는데 언제까지 답 줘야 되는거에요",
+    "gold_route": "FACILITY",
+    "route": "OTHER",
+    "confidence": 0.93,
+    "reason": "시공사에 접수한 하자보수의 답변 기한을 묻는 내용으로, 시설 자체의 고장보다는 관리사무소 업무 외의 시공사 대응 절차에 관한 문의입니다."
+   },
+   {
+    "id": "B046",
+    "question": "새로 뽑은 청소업체랑 얼마에 계약했는지 주민도 알 수 있어요?",
+    "gold_route": "FEE",
+    "route": "OTHER",
+    "confidence": 0.93,
+    "reason": "새로 계약한 청소업체의 계약 금액 공개 여부를 묻는 내용으로, 관리비 청구나 납부가 아닌 계약·공개 관련 사항입니다."
+   }
+  ]
+ }
+}

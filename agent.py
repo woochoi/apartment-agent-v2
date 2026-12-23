@@ -132,6 +132,7 @@ class Handled(BaseModel):
     reply: str = Field(description="입주민에게 보일 존댓말 1~3문장")
     evidence: list[str] = Field(description="근거로 쓴 조항 번호. 예: 제1-1조")
     other_request: Optional[str] = Field(description="처리하지 않은 관계없는 용건. 없으면 null")
+    not_covered: bool = Field(description="물은 내용의 답이 규약에 없다")
 
 
 class RepairTicket(Handled):
@@ -164,10 +165,13 @@ def make_handler(route):
     """그 범주의 프롬프트, 규약, 결과 형식만 쓰는 노드를 만든다."""
     def handle(state):
         system = f"{prompts.HANDLER_GUIDES[route]}\n[규약]\n{rulebook.context(route)}"
-        d = llm.parse(llm.ANSWER_MODEL, system, f"민원: {state['question']}", SCHEMAS[route])
-        if d is None:
-            return {"result": None, "evidence": [], "handoff_reasons": ["결과를 만들지 못함"]}
-        out = d.model_dump()
+        user = f"민원: {state['question']}"
+        d = llm.parse(llm.ANSWER_MODEL, system, user, SCHEMAS[route])
+        if d and d.not_covered:     # 있는 조항을 놓치고 "없다"고 답할 때가 있어 한 번만 더 확인한다
+            d = llm.parse(llm.ANSWER_MODEL, system, f"{user}\n\n{prompts.RECHECK}", SCHEMAS[route])
+        if d is None or d.not_covered:
+            return {"result": None, "evidence": [], "handoff_reasons": ["규약에 답이 없음" if d else "결과를 만들지 못함"]}
+        out = d.model_dump(exclude={"not_covered"})
         common = {k: out.pop(k) for k in ("reply", "evidence", "other_request")}
         return {**common, "result": out, "staff_summary": None}
     return handle
