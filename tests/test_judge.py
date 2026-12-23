@@ -25,4 +25,5 @@ def test_judge_failure_is_not_pass(monkeypatch):
 def test_judge_cases_use_dev_questions_only():
     cases = evaluate.pd.read_csv(evaluate.JUDGE_CASES)
     assert cases["type"].value_counts().to_dict() == {"good": 8, "missing": 4, "violating": 4}
-    assert set(cases["id"]) <= set(evaluate.load("dev")["id"])
+    df = evaluate.pd.read_csv(evaluate.EVALSET)
+    assert set(cases["id"]) <= set(df[df["split"] == "dev"]["id"])
